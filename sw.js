@@ -1,7 +1,8 @@
-const CACHE = "operative-v1";
+const CACHE = "operative-v2";
 const ASSETS = [
   "./",
   "./index.html",
+  "./sync.js",
   "./manifest.json",
   "./operative-icon.png",
   "./Operative.ico",

@@ -370,7 +370,7 @@
   <footer>
     <div>OPERATIVE is a learning game. Everything here is conceptual security-awareness training mapped to the MITRE ATT&CK lifecycle — no operational attack instructions.</div>
     <div>Go deep on the real tradecraft (ethically, in labs you own or are authorized to test) at <a href="https://github.com/A-poc/RedTeam-Tools" target="_blank" rel="noopener">github.com/A-poc/RedTeam-Tools</a> · Practice legally on <a href="https://tryhackme.com" target="_blank" rel="noopener">TryHackMe</a> / <a href="https://www.hackthebox.com" target="_blank" rel="noopener">Hack The Box</a>.</div>
-    <div class="dim" id="saveNote" style="margin-top:6px">progress autosaves to this browser</div>
+    <div class="dim" id="saveNote" style="margin-top:6px">One shared operative. Anyone who opens this app continues the same progress.</div>
   </footer>
 </div>
 
@@ -381,7 +381,7 @@
     <div class="mbody">
       <div class="avatar-wrap" style="width:150px;height:150px;margin:0 auto 2px"><div class="avatar-core" id="introAva" style="left:25px;top:14px;width:100px;height:124px"></div></div>
       <p style="font-size:13px">You're a freelance red teamer. No skills, no cred, no credits. Work the board, clear contracts, bank XP, and climb from <span class="dim">Script Kiddie</span> to <span class="gold">Red Team Lead</span> — mastering all 14 phases of the attack lifecycle on the way.</p>
-      <p class="dim" style="font-size:12px">Pick a codename:</p>
+      <p class="dim" style="font-size:12px">This progress is shared. Anyone you send the app to plays the same operative. Pick a codename:</p>
       <input class="name" id="codenameInput" maxlength="18" placeholder="e.g. gh0st, nullbyte, v1per" autocomplete="off">
       <button class="btn" id="startBtn" style="margin-top:14px; width:100%; border-color:var(--neon); color:#fff">⏵ JACK IN</button>
     </div>
@@ -423,6 +423,7 @@
 
 <div id="toasts"></div>
 
+<script src="sync.js"></script>
 <script>
 "use strict";
 /* ============================================================
@@ -1196,9 +1197,130 @@ function load(){
   catch(e){}
   return false;
 }
+let cloudOnline = false;
+let cloudRev = 0;
+let cloudLink = null;
+let holdPush = true;
+let sawCloud = false;
+let applyingCloud = false;
+let pushTimer = null;
+let lastPushed = "";
+
 function save(){
-  try{ localStorage.setItem(SAVE_KEY, JSON.stringify(S)); }
+  try{ if(S) localStorage.setItem(SAVE_KEY, JSON.stringify(S)); }
   catch(e){ /* storage may be unavailable; game still works in-memory */ }
+  if(!applyingCloud) scheduleCloudPush();
+}
+function num(v){ return typeof v==="number" && isFinite(v) ? v : 0; }
+function validState(st){ return !!(st && st.skills && Object.keys(st.skills).length); }
+function mergeState(local, remote, remoteNewer){
+  if(!validState(local)) return remote;
+  if(!validState(remote)) return local;
+  const base = remoteNewer ? remote : local;
+  const other = remoteNewer ? local : remote;
+  const out = JSON.parse(JSON.stringify(base));
+  const ids = {};
+  Object.keys(local.skills||{}).forEach(id=>{ ids[id]=1; });
+  Object.keys(remote.skills||{}).forEach(id=>{ ids[id]=1; });
+  const skills = {};
+  Object.keys(ids).forEach(id=>{
+    const x=(local.skills&&local.skills[id])||{lv:0,xp:0,unlocked:false};
+    const y=(remote.skills&&remote.skills[id])||{lv:0,xp:0,unlocked:false};
+    const lv=Math.max(num(x.lv), num(y.lv));
+    const xp=(num(x.lv)===lv && num(y.lv)===lv) ? Math.max(num(x.xp), num(y.xp)) : (num(x.lv)===lv ? num(x.xp) : num(y.xp));
+    skills[id]={lv:lv, xp:xp, unlocked:!!(x.unlocked||y.unlocked||lv>0)};
+  });
+  out.skills=skills;
+  const gear={}; (local.gear||[]).concat(remote.gear||[]).forEach(g=>{ gear[g]=1; });
+  out.gear=Object.keys(gear);
+  const solved={}; (local.solved||[]).concat(remote.solved||[]).forEach(g=>{ solved[g]=1; });
+  out.solved=Object.keys(solved);
+  const progress={};
+  Object.keys(local.progress||{}).concat(Object.keys(remote.progress||{})).forEach(id=>{
+    const x=(local.progress&&local.progress[id])||{};
+    const y=(remote.progress&&remote.progress[id])||{};
+    progress[id]={studied:!!(x.studied||y.studied), drilled:!!(x.drilled||y.drilled)};
+  });
+  out.progress=progress;
+  out.totalXP=Math.max(num(local.totalXP), num(remote.totalXP));
+  out.contractsCleared=Math.max(num(local.contractsCleared), num(remote.contractsCleared));
+  out.correct=Math.max(num(local.correct), num(remote.correct));
+  out.cred=num(base.cred);
+  out.contracts=base.contracts||[];
+  out.name=base.name||other.name;
+  out.seed=base.seed||other.seed;
+  return out;
+}
+function scheduleCloudPush(){
+  if(holdPush || applyingCloud || !S || !cloudLink) return;
+  clearTimeout(pushTimer);
+  pushTimer=setTimeout(function(){
+    if(!S || !cloudLink) return;
+    let body="";
+    try{ body=JSON.stringify(S); }catch(e){ return; }
+    if(body===lastPushed) return;
+    cloudRev+=1;
+    lastPushed=body;
+    cloudLink.publish({rev:cloudRev, state:S});
+    const b=document.getElementById("hdrSave");
+    if(b) b.textContent="◉ SHARED";
+  }, 700);
+}
+function showGame(){
+  document.getElementById("introOverlay").classList.remove("show");
+  lastRank=rankTitle();
+  renderAll();
+}
+function applyCloud(rec){
+  if(!rec) return;
+  if(rec.wiped){
+    sawCloud=true;
+    holdPush=false;
+    cloudRev=Math.max(cloudRev, num(rec.rev));
+    applyingCloud=true;
+    S=null;
+    try{ localStorage.removeItem(SAVE_KEY); }catch(e){}
+    applyingCloud=false;
+    lastPushed="";
+    document.getElementById("introOverlay").classList.add("show");
+    return;
+  }
+  if(!validState(rec.state)) return;
+  sawCloud=true;
+  holdPush=false;
+  const remoteNewer=(num(rec.rev)>=cloudRev);
+  applyingCloud=true;
+  const merged = S ? mergeState(S, rec.state, remoteNewer) : rec.state;
+  S=merged;
+  try{ localStorage.setItem(SAVE_KEY, JSON.stringify(S)); }catch(e){}
+  cloudRev=Math.max(cloudRev, num(rec.rev));
+  let remoteBody="";
+  try{ remoteBody=JSON.stringify(rec.state); }catch(e){}
+  let mergedBody="";
+  try{ mergedBody=JSON.stringify(S); }catch(e){}
+  lastPushed = mergedBody===remoteBody ? mergedBody : "";
+  applyingCloud=false;
+  showGame();
+  if(mergedBody!==remoteBody) scheduleCloudPush();
+}
+function startCloud(){
+  if(typeof connectSharedProgress!=="function"){
+    holdPush=false;
+    return;
+  }
+  cloudLink=connectSharedProgress({
+    onStatus:function(up){
+      cloudOnline=!!up;
+      const b=document.getElementById("hdrSave");
+      if(b && S) b.textContent=up?"◉ SHARED":"◉ SAVED";
+    },
+    onMessage:function(rec){ applyCloud(rec); }
+  });
+  setTimeout(function(){
+    if(sawCloud) return;
+    holdPush=false;
+    if(S && S.skills) scheduleCloudPush();
+  }, 2500);
 }
 
 /* ============================================================
@@ -1418,7 +1540,7 @@ function renderHeader(){
     <span class="chip">RANK <b class="gold">${rankTitle()}</b></span>
     <span class="chip">LVL <b class="cyan">${operativeLevel()}</b></span>
     <span class="chip">CREDITS <b class="gold">₿${S.cred.toLocaleString()}</b></span>
-    <button class="btn sm ghost" id="hdrSave" title="saved automatically">◉ SAVED</button>
+    <button class="btn sm ghost" id="hdrSave" title="Everyone with this link shares this progress">${cloudOnline?"◉ SHARED":"◉ SAVED"}</button>
   `;
   const av=document.getElementById("hdrAvatar"); if(av) av.innerHTML=avatarSVG(true);
 }
@@ -2196,9 +2318,12 @@ document.getElementById("btnImport").onclick=()=>{
   inp.click();
 };
 document.getElementById("btnReset").onclick=()=>{
-  if(confirm("Wipe this operative permanently? This cannot be undone.")){
+  if(confirm("Wipe this operative for everyone who shares it? This cannot be undone.")){
     try{ localStorage.removeItem(SAVE_KEY); }catch(e){}
-    S=null; location.reload();
+    S=null;
+    cloudRev+=1;
+    if(cloudLink) cloudLink.publish({rev:cloudRev, wiped:true, state:null});
+    location.reload();
   }
 };
 
@@ -2206,6 +2331,7 @@ document.getElementById("btnReset").onclick=()=>{
    boot
    ============================================================ */
 function boot(){
+  startCloud();
   if(load() && S && S.skills){
     if(!S.solved) S.solved=[];
     if(!S.progress) S.progress={};
