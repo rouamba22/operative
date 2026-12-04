@@ -388,6 +388,22 @@
   </div>
 </div>
 
+<!-- ===== SEND TO PHONE ===== -->
+<div class="overlay" id="shareOverlay">
+  <div class="modal intro-card" style="border-color:var(--neon)">
+    <div class="mhdr">
+      <b class="neon">// SEND TO PHONE</b>
+      <button class="btn sm ghost" id="shareClose">CLOSE</button>
+    </div>
+    <div class="mbody center">
+      <p style="margin-top:0">Open the Camera on your iPhone and point it at this code. Tap the link that appears.</p>
+      <img src="icons/operative-qr.svg" alt="QR code that opens Operative" width="264" height="264" style="display:block;margin:8px auto;border-radius:12px">
+      <p class="dim" style="word-break:break-all;font-size:12px">https://rouamba22.github.io/operative/</p>
+      <button class="btn" id="shareCopy" style="border-color:var(--cyan);color:#fff">COPY LINK</button>
+    </div>
+  </div>
+</div>
+
 <!-- ===== MISSION OVERLAY ===== -->
 <div class="overlay" id="missionOverlay">
   <div class="modal" id="missionModal">
@@ -1548,14 +1564,13 @@ function renderHeader(){
 }
 function shareOperative(){
   const url="https://rouamba22.github.io/operative/";
-  const data={title:"OPERATIVE", text:"Same operative, same progress.", url};
-  if(navigator.share){
-    navigator.share(data).catch(function(){});
+  const phone=/iphone|ipad|ipod|android/i.test(navigator.userAgent);
+  if(phone && navigator.share){
+    navigator.share({title:"OPERATIVE", text:"Same operative, same progress.", url}).catch(function(){});
     return;
   }
-  try{
-    navigator.clipboard.writeText(url).then(function(){ toast("Link copied","good"); });
-  }catch(e){ toast(url,"gold"); }
+  const panel=document.getElementById("shareOverlay");
+  if(panel) panel.classList.add("show");
 }
 function renderContracts(){
   refillContracts();
@@ -2414,6 +2429,11 @@ boot();
     bar.hidden=true;
   };
 })();
+document.getElementById("shareClose").onclick=()=>document.getElementById("shareOverlay").classList.remove("show");
+document.getElementById("shareCopy").onclick=()=>{
+  const url="https://rouamba22.github.io/operative/";
+  navigator.clipboard.writeText(url).then(function(){ toast("Link copied","good"); }).catch(function(){ toast(url,"gold"); });
+};
 </script>
 </body>
 </html>

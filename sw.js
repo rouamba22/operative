@@ -1,4 +1,4 @@
-const CACHE = "operative-v3";
+const CACHE = "operative-v4";
 const ASSETS = [
   "./",
   "./index.html",
@@ -9,7 +9,8 @@ const ASSETS = [
   "./icons/icon-192.png",
   "./icons/icon-512.png",
   "./icons/icon-512-maskable.png",
-  "./icons/apple-touch-icon.png"
+  "./icons/apple-touch-icon.png",
+  "./icons/operative-qr.svg"
 ];
 
 self.addEventListener("install", (event) => {
