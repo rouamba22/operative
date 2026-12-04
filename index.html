@@ -2,11 +2,17 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#05060a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="OPERATIVE">
 <title>OPERATIVE // Red Team Skill Tree RPG</title>
-<link rel="icon" type="image/png" href="operative-icon.png">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="icon" type="image/x-icon" href="Operative.ico">
-<link rel="apple-touch-icon" href="operative-icon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="shortcut icon" href="data:image/png;base64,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">
 <style>
   :root{
@@ -31,7 +37,15 @@
     background:repeating-linear-gradient(0deg, rgba(0,0,0,.14) 0 1px, transparent 1px 3px);
     mix-blend-mode:overlay; opacity:.5;
   }
-  .wrap{max-width:1180px; margin:0 auto; padding:18px 16px 60px}
+  .wrap{max-width:1180px; margin:0 auto; padding:calc(18px + env(safe-area-inset-top)) 16px calc(60px + env(safe-area-inset-bottom))}
+  .install-bar{
+    display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+    border:1px solid var(--line); background:#0c140d; color:var(--txt);
+    border-radius:12px; padding:10px 12px; margin-bottom:14px;
+    box-shadow:inset 0 0 20px rgba(57,255,20,.06);
+  }
+  .install-bar[hidden]{display:none}
+  .install-bar span{flex:1; min-width:180px; font-size:12px; line-height:1.45}
   a{color:var(--cyan)}
   .mono{font-family:inherit}
   .dim{color:var(--dim)}
@@ -245,6 +259,12 @@
 </head>
 <body>
 <div class="wrap">
+
+  <div id="installBar" class="install-bar" hidden>
+    <span id="installText">Install OPERATIVE on this phone. It opens full screen, with no browser bar.</span>
+    <button class="btn sm" id="installBtn" style="border-color:var(--neon); color:#fff">INSTALL</button>
+    <button class="btn sm ghost" id="installDismiss">LATER</button>
+  </div>
 
   <!-- ===== HEADER ===== -->
   <header>
@@ -2219,6 +2239,42 @@ document.getElementById("startBtn").onclick=()=>{
 document.getElementById("codenameInput").addEventListener("keydown",e=>{ if(e.key==="Enter") document.getElementById("startBtn").click(); });
 
 boot();
+
+(function installApp(){
+  const bar=document.getElementById("installBar");
+  const btn=document.getElementById("installBtn");
+  const text=document.getElementById("installText");
+  const standalone=window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone===true;
+  if("serviceWorker" in navigator){
+    navigator.serviceWorker.register("./sw.js").catch(()=>{});
+  }
+  if(standalone || localStorage.getItem("operative_install_dismissed")==="1") return;
+  let deferred=null;
+  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+  window.addEventListener("beforeinstallprompt",(e)=>{
+    e.preventDefault();
+    deferred=e;
+    text.textContent="Install OPERATIVE on this phone. It opens full screen, with no browser bar.";
+    btn.hidden=false;
+    bar.hidden=false;
+  });
+  if(ios){
+    text.textContent="To install: tap Share, then Add to Home Screen. OPERATIVE then opens full screen, like an app.";
+    btn.hidden=true;
+    bar.hidden=false;
+  }
+  btn.onclick=async()=>{
+    if(!deferred) return;
+    deferred.prompt();
+    try{ await deferred.userChoice; }catch(e){}
+    deferred=null;
+    bar.hidden=true;
+  };
+  document.getElementById("installDismiss").onclick=()=>{
+    try{ localStorage.setItem("operative_install_dismissed","1"); }catch(e){}
+    bar.hidden=true;
+  };
+})();
 </script>
 </body>
 </html>
