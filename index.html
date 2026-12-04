@@ -1,0 +1,2224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OPERATIVE // Red Team Skill Tree RPG</title>
+<link rel="icon" type="image/png" href="operative-icon.png">
+<link rel="icon" type="image/x-icon" href="Operative.ico">
+<link rel="apple-touch-icon" href="operative-icon.png">
+<link rel="shortcut icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAKCklEQVR42kWWW4yf51HGfzPv+33f/7D/Xa/X63WdA3bsJNiBtEEUShNRmiJCg3pUJCoEN5VaJAoX5XBZUUUol9xwg4SE1HIMqIGqVUNrVKho40QhuA45NrZrx8l6fdzT//R97/vOcLEG5mYuRhrNo3memUe+dPB+l3bGPo2cmoz5r5BYowJx3iHzhWqF9dSxrpmXGmPWdtQCY3da4ESsWEZ5rrQc0gpKIRRnopDFGWThTgL3DAb8QuccH/V4enOLly0TRImX2hnj1DElsSVOg7BrhZk7tzCqaHiEl2KhmSWCCmNzTvZqPt8M+HCKLHnkn8KcJ7sddsXpRcFxokOOwjD2uNElnsmJD87gnBg7CqvuyP7est8ZK9a7loNa0eI80Sxw76Dh5nDAixfXeSsa6xX0DW6K8YFej2cG+1hsjZezcS1nfs4a3qwDT5RrXC+ZPkJxKMl5pOozTh0/1MJigZuVc9CEQ6boLzVLLGRYIZAFHAhNxdHekMeGIz4qDXdZIJowFYiqPJmHxI3MmUnm1dTxwmzO3483Wdpq+QprRBHmwDGt+d69P8kvW2QGLAisBKVxaEJk1GsIvxaWv3w8RNYImAtJhTcmE/5zOucrVzY41NR0wAU1HPhcs8CvTyMXMMZlzoX5nFcobCNse+ZX8hAd9HmOOSdLZKErbObMRc1EBHNIMRBjxb5k6LYUlmOFR2UqRnHn+GiRo7Gm30QuY7g5BhzRyO+zwHpUutIxS4UQIksiXJXCf0vhTc18nmX2EzhL4g8nN3lBMkOUHYxB0zAMEUstDUo8YzNOT8csoEyDQFUxyoW3U6INzibOQMDNebTqMXDlB+0OU89sVIGbYmwhXFd4K8CIKU/NRnywGvAt3WG/BC5apsaZNhUjIht5QhK44Rm9Q2p2g3KtUoZNj0VzSoYaYdkDK6IowiLKr1Lz6mSb6xT2a8WxLBzKMDNjM0aaGDmbpjybNnmMET0CEaFCmccAQZmnFlz4kPW4g0i8ZhkVmFaBec5QCjeA4x7J7hwcG5sU3rtYc587lyLcJw1fz3P+LSSuY3RVhatRdy2rWvFinvGh1LAWIzMKu5XgxcilsC3KRIVLOMGNWIvT4Uxyx64pjQi1C69L4uTc+OwDx/mPrR3a3THblvlqmvKsJy55uycZHLoOcRCHWQN/Gwp3pYaH6oZvyoThvFDM6MTQqiE6tDhqhXjLHRM4YRXZYS5GX5SZOKO6x3xQ8YHtwPmu8KmyxZtSGCyMYHOKaMAFcMcBd6f0Ki6Mx/yZOZ+Ia9xF5k/uPURvmpg3FS9e2OCvq5ZtcQ5pJAZRijhrBA5r4HVP3LLCvjpyuV/zl2fO8REL/HE15s1QCNmgFFbW1ti8cRNk73gIxsLKAbr5DHXn3V7g+fkOdzQVq7lmLSpVFblsDiHwM0QajFgjDEQ4T6IAWRTpRSwq19s5dw96vNQlzuSMBDARNAaquuLOe45x+cfn6Q0XWF59D9PxJjm1VP0e0mXezZlr/QFPXjjPzQAHEWZNYBgjm17oF0FXQ0CACcZVKVgvMldnp23pEEo0vC5UCEGUAAxX1xiuHebGlXdYXFqC3DHbus6h1VWGCwuknLFs/HRseLzqkYcVVyI8PxQ2+5Ety1wphZ+3QHyFRBKnAH2UheSsJUcHFV8c9jliwq1teFoi5+pASXOu/uhV7n780xw5cQKb7kJ2BvtWeP35H7C9vU0VKgYon8w1n9ke8Erf+bt+4mpbGLpzCucx7fObayuEo9Xoy1mEge+x3x0+LBVf7PVImx0btzq0M+5vGr5d5kzNEIErF86xtLzCgUOHIShnT3+ft996HeqG5Rw44ZGHPfJa17KYGz7KMj9hym//4oOE81f5nrVc90TcwRjFhsMGmyVzTjOjMOTAtvPN+ZS/kpbf8R4/O2/4tAqnRFmPNbkkznz325zfv8psNiHNJkjTZykrhyxyPcL3c+KyGs/phK9tF9Kgz8eff5EHcstGSHxtmlBtKvol81ppKcCdIjyclO+0E94V45rCNzSz7YV3QuBRbThaFNVINRgyn01IpUAzYGDKkimzCOtqnAqZVzSz7i1/EXeJJbNuzt/04OM58P7eEK1SoUmZqRtHpOJT0kPmU2ZReKMXOejCP4fEFQrFjTeDEykEUYahpjMjIoyKcsSULhoXtUAV2BLjXSmsesVzYc6P8pTPzhpWNPIHh+/hY9OAXrXMNEaOa0Mrzm9Jj0sB/j0kTrbGyAO7Aqcl814UrNA1FVYFRpPE/hJYtUhGWBQYB6FpKiqEFmciziLK3JwzZcajXWAt1jx96waPH14jFoEdd066cESVOkQejkOenc/4RzXuKYEgwinNHAuRUd1w1TIlzdmNgX4RrocCrvQRtKrQYpCdvguI0HclmfGNOnEgdnxkpvzL/BbNLYj7XSnuGMrDNHxhfIMDqbCsgTUFNxi6cAsjuXHYK7ougQpbAbakEBF6KKVpWE6ZjZxBI4sGlSoF2AgFmsBT6SafbCveV/f4+ngTXULpu/NGzNxvyue6yA3PXLHMy57oEEYFKoe5FdqUEAHYez4qypJGpKnZyYml4qgq7k4lQkCYYMxwRrPMiQRPeJ/3eYNUAb1E5pIUfioZ351tMgN+jyFjce4nMhZYrCpAGBlkjAwgUKuwgOLmTLoWK8ayKOrgODVOVGXG3qHbVGM3GD+m40pOnJVCHKvzpbZmXpw/j4kNaXnEa3ZQzobMyVjTK4VdEcRgf4E27H3ACugw3AXDWZFII4K60zNlVSsuVEJb5hjOIVcOe+CrOmOfB+4sgbhM4DnrOCyB3y2RF9R5kcRclWFVcy613J2gRCHbHvSJGzEE2qCUZIwITKUQDWoFcaFfVRzwilk3IWMsmYALL0iiiDCMcG+BOLHCusJRy/RQjhp0IfJSrVzMLVhmgYpSYFdg3TNtpQSpKCmxmgNFnNqF7EZxOBobjhi0bUuuHXdnrE5weMQio6rmNc9coyD1cMV/o3U+U5RCRdDAat3jh2nCn+qc/f0eyx7os0eoOgbeVtCc6ReoDWZquMMdouSoqMEwJ94R4RqFs90MgKdyw1pdc84yr+bM6QoiOK0Iz4hz0BMPORxtWz5hDf/QZE7bnt0qQFVVOEKatThgCCaO2B7pCkq0QJc7HAcDdTiG8Eel4YG6z+tpzkbJJFWG7sTgzqvmPOKBhxD2OcwpXFNnQ4wdL3uNYkS9kNtuTwK3pXjbi912RoWSym2J7pGxuPEgPQ7XPZ5PMy6WzIUgrKtxCyfOrGBVzSVXvtMV1qRwH5n3SOAge82DOZY7st/WH76X3RFRVJViBVxuVx23vd2Dc04Kz5QpEy9sRjithans1ePHZIELUvjXPOfBoBx34TrO+83YtAJy23Aaeyj/F7qDIFQxYlaglP8f6v+G3It+gU3L7ApcFNhVEDNUhf8BtkJ2gyUD6EgAAAAASUVORK5CYII=">
+<style>
+  :root{
+    --bg:#05060a; --panel:#0b0f17; --panel2:#0e1420; --line:#1c2636;
+    --txt:#c8d6e5; --dim:#6b7a90; --neon:#39ff14; --cyan:#19e6ff;
+    --amber:#ffb300; --red:#ff3b5c; --purple:#b26bff; --gold:#ffd54a;
+    --ok:#39ff14; --bad:#ff3b5c;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(1200px 600px at 80% -10%, rgba(25,230,255,.06), transparent 60%),
+      radial-gradient(900px 500px at 0% 110%, rgba(178,107,255,.06), transparent 55%),
+      var(--bg);
+    color:var(--txt);
+    font-family:"SFMono-Regular",ui-monospace,"Cascadia Code","JetBrains Mono",Menlo,Consolas,monospace;
+    font-size:14px; line-height:1.5; min-height:100vh;
+  }
+  body::before{
+    content:""; position:fixed; inset:0; pointer-events:none; z-index:9999;
+    background:repeating-linear-gradient(0deg, rgba(0,0,0,.14) 0 1px, transparent 1px 3px);
+    mix-blend-mode:overlay; opacity:.5;
+  }
+  .wrap{max-width:1180px; margin:0 auto; padding:18px 16px 60px}
+  a{color:var(--cyan)}
+  .mono{font-family:inherit}
+  .dim{color:var(--dim)}
+  .neon{color:var(--neon)}
+  .cyan{color:var(--cyan)}
+  .amber{color:var(--amber)}
+  .gold{color:var(--gold)}
+  .red{color:var(--red)}
+  .purple{color:var(--purple)}
+
+  /* ---------- top bar ---------- */
+  header{
+    display:flex; align-items:center; gap:16px; flex-wrap:wrap;
+    border:1px solid var(--line); background:linear-gradient(180deg,var(--panel2),var(--panel));
+    border-radius:12px; padding:12px 16px; margin-bottom:14px;
+    box-shadow:0 0 0 1px rgba(25,230,255,.04), 0 10px 40px rgba(0,0,0,.4);
+  }
+  .logo{font-weight:700; letter-spacing:2px; font-size:16px}
+  .logo b{color:var(--neon); text-shadow:0 0 14px rgba(57,255,20,.5)}
+  .logo .cur{animation:blink 1.1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  .hdr-stats{display:flex; gap:10px; margin-left:auto; flex-wrap:wrap; align-items:center}
+  .chip{
+    border:1px solid var(--line); background:#0a0f18; border-radius:999px;
+    padding:5px 12px; font-size:12px; white-space:nowrap;
+  }
+  .chip b{font-size:13px}
+  .btn{
+    cursor:pointer; border:1px solid var(--line); background:#0a1019; color:var(--txt);
+    border-radius:8px; padding:7px 12px; font-family:inherit; font-size:12px;
+    transition:.15s; letter-spacing:.5px;
+  }
+  .btn:hover{border-color:var(--cyan); color:#fff; box-shadow:0 0 16px rgba(25,230,255,.18)}
+  .btn.ghost{background:transparent}
+  .btn.sm{padding:4px 9px; font-size:11px}
+  .btn:disabled{opacity:.4; cursor:not-allowed; box-shadow:none; border-color:var(--line)}
+
+  /* ---------- tabs ---------- */
+  nav.tabs{display:flex; gap:8px; margin-bottom:14px; flex-wrap:wrap}
+  .tab{
+    cursor:pointer; padding:8px 14px; border:1px solid var(--line); border-radius:8px;
+    background:#0a0f18; font-size:12px; letter-spacing:1px; transition:.15s;
+  }
+  .tab:hover{border-color:var(--cyan)}
+  .tab.active{border-color:var(--neon); color:#fff; background:#0c140d;
+    box-shadow:inset 0 0 20px rgba(57,255,20,.08), 0 0 14px rgba(57,255,20,.1)}
+
+  .panel{
+    border:1px solid var(--line); background:var(--panel); border-radius:12px;
+    padding:16px; box-shadow:0 10px 36px rgba(0,0,0,.35);
+  }
+  h2.sec{margin:0 0 4px; font-size:15px; letter-spacing:1.5px}
+  .sub{color:var(--dim); font-size:12px; margin:0 0 14px}
+
+  /* ---------- progress bars ---------- */
+  .bar{height:8px; background:#0a1019; border:1px solid var(--line); border-radius:6px; overflow:hidden}
+  .bar > i{display:block; height:100%; background:linear-gradient(90deg,var(--neon),var(--cyan));
+    box-shadow:0 0 10px rgba(57,255,20,.4); transition:width .5s}
+
+  /* ---------- skill grid ---------- */
+  .grid{display:grid; gap:12px}
+  .skills{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+  .skill{
+    border:1px solid var(--line); border-radius:10px; padding:12px; background:var(--panel2);
+    position:relative; overflow:hidden; transition:.15s;
+  }
+  .skill:hover{border-color:var(--cyan)}
+  .skill .ph{font-size:10px; color:var(--dim); letter-spacing:1px}
+  .skill .nm{font-weight:700; font-size:14px; margin:2px 0 6px; display:flex; gap:8px; align-items:center}
+  .skill .ic{font-size:18px}
+  .skill .lv{position:absolute; top:10px; right:12px; font-size:11px; color:var(--gold)}
+  .skill p{margin:6px 0 10px; font-size:11.5px; color:var(--dim); min-height:48px}
+  .skill .xpline{font-size:10px; color:var(--dim); margin-top:5px; display:flex; justify-content:space-between}
+  .locked{opacity:.55}
+  .locked::after{content:"🔒 LOCKED"; position:absolute; inset:0; display:flex; align-items:center;
+    justify-content:center; background:rgba(5,6,10,.72); font-size:12px; letter-spacing:2px; color:var(--dim)}
+
+  /* ---------- contracts ---------- */
+  .contracts{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+  .contract{border:1px solid var(--line); border-radius:10px; padding:14px; background:var(--panel2); transition:.15s}
+  .contract:hover{border-color:var(--amber)}
+  .contract .top{display:flex; justify-content:space-between; align-items:flex-start; gap:8px}
+  .contract .ttl{font-weight:700; font-size:13.5px}
+  .contract .meta{font-size:10.5px; color:var(--dim); letter-spacing:.5px; margin-top:3px}
+  .contract .desc{font-size:11.5px; color:var(--dim); margin:10px 0 12px; min-height:34px}
+  .diff{font-size:10px; padding:2px 8px; border-radius:999px; border:1px solid var(--line); white-space:nowrap}
+  .d1{color:var(--neon); border-color:rgba(57,255,20,.4)}
+  .d2{color:var(--cyan); border-color:rgba(25,230,255,.4)}
+  .d3{color:var(--amber); border-color:rgba(255,179,0,.4)}
+  .d4{color:var(--red); border-color:rgba(255,59,92,.4)}
+  .payout{display:flex; gap:12px; font-size:11px; margin-bottom:10px}
+  .payout b{color:var(--gold)}
+
+  /* ---------- mission modal ---------- */
+  .overlay{position:fixed; inset:0; background:rgba(3,4,8,.82); display:none; z-index:500;
+    align-items:center; justify-content:center; padding:18px; backdrop-filter:blur(3px)}
+  .overlay.show{display:flex}
+  .modal{max-width:640px; width:100%; border:1px solid var(--cyan); border-radius:14px;
+    background:linear-gradient(180deg,#0b1017,#080b11); padding:0; overflow:hidden;
+    box-shadow:0 0 60px rgba(25,230,255,.15); max-height:92vh; display:flex; flex-direction:column}
+  .modal .mhdr{padding:14px 18px; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; align-items:center; gap:10px}
+  .modal .mbody{padding:18px; overflow:auto}
+  .qnum{font-size:11px; color:var(--dim); letter-spacing:1px}
+  .qtext{font-size:14.5px; margin:8px 0 16px; line-height:1.55}
+  .opt{display:block; width:100%; text-align:left; margin:8px 0; padding:11px 14px;
+    border:1px solid var(--line); border-radius:9px; background:#0a1019; color:var(--txt);
+    cursor:pointer; font-family:inherit; font-size:13px; transition:.12s}
+  .opt:hover{border-color:var(--cyan); background:#0c1420}
+  .opt.correct{border-color:var(--ok); background:rgba(57,255,20,.1); color:#eafff0}
+  .opt.wrong{border-color:var(--bad); background:rgba(255,59,92,.1); color:#ffe9ee}
+  .opt:disabled{cursor:default}
+  .explain{margin-top:14px; padding:12px 14px; border-left:3px solid var(--cyan);
+    background:#0a0f18; border-radius:0 8px 8px 0; font-size:12.5px; display:none}
+  .explain.show{display:block; animation:fade .3s}
+  @keyframes fade{from{opacity:0; transform:translateY(4px)}to{opacity:1; transform:none}}
+  .explain .tool{color:var(--cyan); font-weight:700}
+  .explain .blue{color:var(--purple); font-weight:700}
+
+  /* ---------- shop ---------- */
+  .shop{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+  .item{border:1px solid var(--line); border-radius:10px; padding:14px; background:var(--panel2); position:relative}
+  .item .inm{font-weight:700; font-size:13px; display:flex; gap:8px; align-items:center}
+  .item .ides{font-size:11.5px; color:var(--dim); margin:8px 0 12px; min-height:52px}
+  .item .cost{color:var(--gold); font-weight:700; font-size:13px}
+  .item.owned{border-color:var(--neon)}
+  .owned-badge{color:var(--neon); font-size:11px; letter-spacing:1px}
+
+  /* ---------- toast / log ---------- */
+  #toasts{position:fixed; right:16px; bottom:16px; z-index:800; display:flex; flex-direction:column; gap:8px}
+  .toast{border:1px solid var(--line); background:#0b111a; border-radius:9px; padding:10px 14px;
+    font-size:12.5px; min-width:200px; animation:slidein .25s; box-shadow:0 8px 30px rgba(0,0,0,.5)}
+  .toast.good{border-color:var(--ok)} .toast.bad{border-color:var(--bad)} .toast.gold{border-color:var(--gold)}
+  @keyframes slidein{from{transform:translateX(30px); opacity:0}to{transform:none; opacity:1}}
+
+  .flex{display:flex; gap:14px; flex-wrap:wrap}
+  .col{flex:1; min-width:260px}
+  table{width:100%; border-collapse:collapse; font-size:12px}
+  td{padding:5px 4px; border-bottom:1px solid var(--line)}
+  td.r{text-align:right; color:var(--gold)}
+  .hint{font-size:11px; color:var(--dim)}
+  .rankbadge{display:inline-block; padding:3px 10px; border:1px solid var(--gold); color:var(--gold);
+    border-radius:999px; font-size:11px; letter-spacing:1px}
+  /* ---------- personage / avatar ---------- */
+  .avatar-wrap{position:relative; width:180px; height:180px; margin:2px auto 12px}
+  .avatar-core{position:absolute; left:40px; top:28px; width:100px; height:124px;
+    filter:drop-shadow(0 0 10px rgba(25,230,255,.12))}
+  .gear-slot{position:absolute; width:34px; height:34px; border-radius:50%; border:1px solid var(--line);
+    background:#0a0f18; display:flex; align-items:center; justify-content:center; font-size:15px; transition:.2s}
+  .gear-slot.on{border-color:var(--gold); box-shadow:0 0 12px rgba(255,213,74,.4)}
+  .gear-slot.off{opacity:.26; filter:grayscale(1)}
+  .hdr-ava{width:30px; height:36px; flex:0 0 auto; margin-left:2px}
+  .ava-cap{font-size:10px; letter-spacing:1.5px; color:var(--dim); text-align:center; margin-top:-4px}
+  /* ---------- code lab ---------- */
+  .modal.wide{max-width:880px}
+  .editor{width:100%; min-height:190px; background:#04060b; border:1px solid var(--line); border-radius:8px;
+    color:#d7e6f5; font-family:inherit; font-size:12.5px; padding:12px; resize:vertical; line-height:1.55; tab-size:2; outline:none}
+  .editor:focus{border-color:var(--cyan); box-shadow:0 0 14px rgba(25,230,255,.12)}
+  .console{background:#04060b; border:1px solid var(--line); border-radius:8px; padding:10px 12px; font-size:12px;
+    min-height:46px; white-space:pre-wrap; color:#9fb3c8; margin-top:10px; overflow:auto; max-height:220px}
+  .sidebadge{font-size:10px; padding:2px 8px; border-radius:999px; border:1px solid; white-space:nowrap}
+  .atk{color:var(--red); border-color:rgba(255,59,92,.45)}
+  .def{color:var(--cyan); border-color:rgba(25,230,255,.45)}
+  .simbox{margin-top:10px; border:1px solid var(--line); border-radius:8px; padding:11px; background:var(--panel2)}
+  .hostgrid{display:flex; flex-wrap:wrap; gap:6px}
+  .node{border:1px solid var(--line); border-radius:5px; padding:3px 8px; font-size:11px; background:#0a0f18}
+  .node small{font-size:9px; opacity:.85}
+  .wline{border:1px solid var(--line); border-radius:7px; margin:6px 0; padding:8px 10px; cursor:pointer; background:#04060b; transition:.12s}
+  .wline:hover{border-color:var(--cyan)}
+  .wline::after{content:"tap: why?"; float:right; font-size:9px; color:var(--dim); letter-spacing:.5px}
+  .wline.open::after{content:"▾"}
+  .wcode{margin:0; font-family:inherit; font-size:12px; color:#d7e6f5; white-space:pre-wrap}
+  .wwhy{display:none; margin-top:8px; font-size:11.5px; color:#9fb3c8; border-left:2px solid var(--cyan); padding-left:9px}
+  .wwhy.show{display:block}
+  .term{background:#02040a; border:1px solid var(--line); border-radius:8px; padding:10px 12px; font-size:11.5px;
+    line-height:1.75; max-height:280px; overflow:auto; box-shadow:inset 0 0 30px rgba(0,0,0,.5)}
+  .term .ln{opacity:0; animation:termln .22s forwards}
+  @keyframes termln{to{opacity:1}}
+  .term .cmd{color:var(--cyan)} .term .hd{color:#fff; font-weight:700}
+  .term .ok{color:var(--ok)} .term .fp{color:var(--amber)} .term .miss{color:var(--red)} .term .mut{color:var(--dim)}
+  .kv{display:flex; justify-content:space-between; padding:6px 0; border-bottom:1px dashed var(--line); font-size:12.5px}
+  footer{margin-top:22px; text-align:center; color:var(--dim); font-size:11px; line-height:1.7}
+  .center{text-align:center}
+  .big{font-size:26px; font-weight:700}
+  .pulse{animation:pulse 2s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+  .intro-card{max-width:560px}
+  input.name{background:#0a1019; border:1px solid var(--line); color:#fff; font-family:inherit;
+    padding:9px 12px; border-radius:8px; font-size:14px; width:100%}
+  .glow{text-shadow:0 0 12px currentColor}
+  .hidden{display:none !important}
+  /* ---------- teach-first lesson ---------- */
+  .lsteps{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
+  .lstep{font-size:10px;letter-spacing:1px;padding:4px 10px;border:1px solid var(--line);border-radius:999px;color:var(--dim);background:#0a0f18}
+  .lstep.on{border-color:var(--neon);color:var(--neon);background:rgba(57,255,20,.06);box-shadow:0 0 12px rgba(57,255,20,.08)}
+  .lstep.done{border-color:rgba(57,255,20,.35);color:var(--ok)}
+  .teach-box{font-size:13.5px;line-height:1.65;margin-bottom:12px}
+  .ex-step{border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:8px 0;background:#0a0f18}
+  .ex-step .exn{font-size:10px;color:var(--cyan);letter-spacing:1px;margin-bottom:4px}
+  .ex-code{margin:0;font-family:inherit;font-size:12px;color:#d7e6f5;white-space:pre-wrap;background:#04060b;border:1px solid var(--line);border-radius:6px;padding:8px 10px}
+  .prac-input{width:100%;background:#04060b;border:1px solid var(--line);border-radius:8px;color:#d7e6f5;
+    font-family:inherit;font-size:13px;padding:10px 12px;outline:none}
+  .prac-input:focus{border-color:var(--cyan);box-shadow:0 0 14px rgba(25,230,255,.12)}
+  .prac-area{width:100%;min-height:110px;background:#04060b;border:1px solid var(--line);border-radius:8px;color:#d7e6f5;
+    font-family:inherit;font-size:12.5px;padding:10px 12px;outline:none;resize:vertical;line-height:1.55;tab-size:2}
+  .prac-area:focus{border-color:var(--cyan)}
+  .prac-fb{margin-top:10px;padding:10px 12px;border-radius:8px;font-size:12.5px;display:none}
+  .prac-fb.show{display:block}
+  .prac-fb.ok{border:1px solid rgba(57,255,20,.4);background:rgba(57,255,20,.08)}
+  .prac-fb.bad{border:1px solid rgba(255,59,92,.4);background:rgba(255,59,92,.08)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ===== HEADER ===== -->
+  <header>
+    <div class="hdr-ava" id="hdrAvatar"></div>
+    <div class="logo">// <b>OPERATIVE</b><span class="cur neon">█</span> <span class="dim" style="font-size:11px">red team skill tree</span></div>
+    <div class="hdr-stats" id="hdrStats"></div>
+  </header>
+
+  <!-- ===== TABS ===== -->
+  <nav class="tabs" id="tabs">
+    <div class="tab active" data-tab="ops">◈ CONTRACT BOARD</div>
+    <div class="tab" data-tab="academy">◈ ACADEMY</div>
+    <div class="tab" data-tab="codelab">◈ CODE LAB</div>
+    <div class="tab" data-tab="skills">◈ SKILL TREE</div>
+    <div class="tab" data-tab="armory">◈ ARMORY</div>
+    <div class="tab" data-tab="dossier">◈ DOSSIER</div>
+  </nav>
+
+  <!-- ===== OPS ===== -->
+  <section id="tab-ops" class="panel">
+    <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap">
+      <h2 class="sec cyan" style="margin:0">CONTRACT BOARD</h2>
+      <span class="dim" id="boardCount" style="font-size:11px"></span>
+      <span style="flex:1"></span>
+      <button class="btn sm" id="rerollBtn" style="border-color:var(--amber); color:var(--amber)">↻ NEW JOBS</button>
+    </div>
+    <p class="sub" style="margin-top:8px">Pick a job. Clear the skill-checks to bank credits + XP. The board grows as you unlock more phases — right now you only see jobs for phases you've reached. Everything you answer teaches a real phase of the attack lifecycle.</p>
+    <div id="contractList" class="grid contracts"></div>
+  </section>
+
+  <!-- ===== ACADEMY ===== -->
+  <section id="tab-academy" class="panel hidden">
+    <h2 class="sec neon">THE ACADEMY — TRAINING DOJO</h2>
+    <p class="sub">Learn first, quiz last. Every phase walks you through <b>teach → example → tiny practice</b>, then an optional short quiz. Conceptual training only — simulated targets, no real attack tooling. You can study locked phases ahead of time.</p>
+    <div class="panel" style="background:var(--panel2); border-color:var(--cyan); margin-bottom:14px; display:flex; gap:12px; align-items:center; flex-wrap:wrap">
+      <div style="flex:1; min-width:210px">
+        <b class="cyan">💻 Hands-on Code Lab</b>
+        <div class="dim" style="font-size:11.5px">After Academy practice, write a small <span class="cyan">solve(env)</span> against a simulated target. Same concepts, live feedback — still nothing that touches a real system.</div>
+      </div>
+      <button class="btn" id="goCodeLab" style="border-color:var(--cyan)">OPEN CODE LAB ⏵</button>
+    </div>
+    <div id="academyGrid" class="grid skills"></div>
+  </section>
+
+  <!-- ===== CODE LAB ===== -->
+  <section id="tab-codelab" class="panel hidden">
+    <h2 class="sec cyan">CODE LAB — LIVE SIMULATION</h2>
+    <p class="sub">Write a <span class="cyan">solve(env)</span> function in JavaScript. <b>Launch</b> it and your program runs for real against a simulated target (<span class="cyan">env</span> — fake hosts, logs, payloads). The sim shows what you caught, missed, or set off. Clear a challenge once to bank its XP + credits; after that, practice it freely. Nothing here touches a real system.</p>
+    <div id="codeGrid" class="grid contracts"></div>
+  </section>
+
+  <!-- ===== SKILLS ===== -->
+  <section id="tab-skills" class="panel hidden">
+    <h2 class="sec neon">SKILL TREE — THE KILL CHAIN</h2>
+    <p class="sub">Fourteen phases from first look to final impact. Each branch levels independently. Branches unlock in sequence — you can't run before you can recon. Based on the MITRE ATT&CK lifecycle used in <a href="https://github.com/A-poc/RedTeam-Tools" target="_blank" rel="noopener">A-poc/RedTeam-Tools</a>.</p>
+    <div id="skillGrid" class="grid skills"></div>
+  </section>
+
+  <!-- ===== ARMORY ===== -->
+  <section id="tab-armory" class="panel hidden">
+    <h2 class="sec amber">ARMORY</h2>
+    <p class="sub">Spend credits on gear & tradecraft. Passive perks stack and make every future contract easier or more lucrative.</p>
+    <div id="shopGrid" class="grid shop"></div>
+  </section>
+
+  <!-- ===== DOSSIER ===== -->
+  <section id="tab-dossier" class="panel hidden">
+    <h2 class="sec purple">OPERATIVE DOSSIER</h2>
+    <p class="sub">Your record. Rank is the average mastery across all unlocked branches.</p>
+    <div class="flex">
+      <div class="col">
+        <div class="panel" style="background:var(--panel2)">
+          <div class="center" style="margin-bottom:10px">
+            <div class="avatar-wrap"><div class="avatar-core" id="dAvatar"></div><div id="dLoadout"></div></div>
+            <div class="ava-cap" id="dAvaTier">THE OPERATIVE</div>
+            <div class="dim" style="font-size:11px; letter-spacing:2px; margin-top:8px">CODENAME</div>
+            <div class="big neon glow" id="dCodename">—</div>
+            <div class="rankbadge" id="dRank" style="margin-top:8px">—</div>
+          </div>
+          <div class="kv"><span class="dim">Operative Level</span><b id="dLevel" class="cyan">1</b></div>
+          <div class="kv"><span class="dim">Total XP banked</span><b id="dXP">0</b></div>
+          <div class="kv"><span class="dim">Credits</span><b id="dCred" class="gold">₿0</b></div>
+          <div class="kv"><span class="dim">Contracts cleared</span><b id="dContracts">0</b></div>
+          <div class="kv"><span class="dim">Skill-checks correct</span><b id="dCorrect">0</b></div>
+          <div class="kv"><span class="dim">Branches unlocked</span><b id="dUnlocked">1 / 14</b></div>
+          <div class="kv"><span class="dim">Gear owned</span><b id="dGear">0</b></div>
+          <div style="margin-top:14px; display:flex; gap:8px; flex-wrap:wrap">
+            <button class="btn sm" id="btnExport">⭳ EXPORT SAVE</button>
+            <button class="btn sm" id="btnImport">⭱ IMPORT SAVE</button>
+            <button class="btn sm ghost" id="btnReset" style="border-color:rgba(255,59,92,.4); color:var(--red)">⟲ WIPE PROFILE</button>
+          </div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="panel" style="background:var(--panel2)">
+          <div class="dim" style="font-size:11px; letter-spacing:1.5px; margin-bottom:8px">BRANCH MASTERY</div>
+          <table id="masteryTable"></table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div>OPERATIVE is a learning game. Everything here is conceptual security-awareness training mapped to the MITRE ATT&CK lifecycle — no operational attack instructions.</div>
+    <div>Go deep on the real tradecraft (ethically, in labs you own or are authorized to test) at <a href="https://github.com/A-poc/RedTeam-Tools" target="_blank" rel="noopener">github.com/A-poc/RedTeam-Tools</a> · Practice legally on <a href="https://tryhackme.com" target="_blank" rel="noopener">TryHackMe</a> / <a href="https://www.hackthebox.com" target="_blank" rel="noopener">Hack The Box</a>.</div>
+    <div class="dim" id="saveNote" style="margin-top:6px">progress autosaves to this browser</div>
+  </footer>
+</div>
+
+<!-- ===== INTRO OVERLAY ===== -->
+<div class="overlay show" id="introOverlay">
+  <div class="modal intro-card" style="border-color:var(--neon)">
+    <div class="mhdr"><b class="neon">// NEW OPERATIVE INTAKE</b></div>
+    <div class="mbody">
+      <div class="avatar-wrap" style="width:150px;height:150px;margin:0 auto 2px"><div class="avatar-core" id="introAva" style="left:25px;top:14px;width:100px;height:124px"></div></div>
+      <p style="font-size:13px">You're a freelance red teamer. No skills, no cred, no credits. Work the board, clear contracts, bank XP, and climb from <span class="dim">Script Kiddie</span> to <span class="gold">Red Team Lead</span> — mastering all 14 phases of the attack lifecycle on the way.</p>
+      <p class="dim" style="font-size:12px">Pick a codename:</p>
+      <input class="name" id="codenameInput" maxlength="18" placeholder="e.g. gh0st, nullbyte, v1per" autocomplete="off">
+      <button class="btn" id="startBtn" style="margin-top:14px; width:100%; border-color:var(--neon); color:#fff">⏵ JACK IN</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MISSION OVERLAY ===== -->
+<div class="overlay" id="missionOverlay">
+  <div class="modal" id="missionModal">
+    <div class="mhdr">
+      <div><div class="qnum" id="mPhase">—</div><b id="mTitle" class="cyan">—</b></div>
+      <button class="btn sm ghost" id="mAbort">ABORT</button>
+    </div>
+    <div class="mbody" id="mBody"></div>
+  </div>
+</div>
+
+<!-- ===== LESSON OVERLAY ===== -->
+<div class="overlay" id="lessonOverlay">
+  <div class="modal" id="lessonModal" style="border-color:var(--neon)">
+    <div class="mhdr">
+      <div><div class="qnum" id="lPhase">—</div><b id="lTitle" class="neon">—</b></div>
+      <button class="btn sm ghost" id="lClose">CLOSE</button>
+    </div>
+    <div class="mbody" id="lBody"></div>
+  </div>
+</div>
+
+<!-- ===== CODE OVERLAY ===== -->
+<div class="overlay" id="codeOverlay">
+  <div class="modal wide" id="codeModal" style="border-color:var(--cyan)">
+    <div class="mhdr">
+      <div><div class="qnum" id="cPhase">—</div><b id="cTitle" class="cyan">—</b></div>
+      <button class="btn sm ghost" id="cClose">CLOSE</button>
+    </div>
+    <div class="mbody" id="cBody"></div>
+  </div>
+</div>
+
+<div id="toasts"></div>
+
+<script>
+"use strict";
+/* ============================================================
+   OPERATIVE — data
+   ============================================================ */
+const PHASES = [
+  {id:"recon", name:"Reconnaissance", ic:"🛰️", color:"var(--neon)",
+    blurb:"Quietly gather intel on a target — people, domains, exposed services — before touching anything.",
+    q:[
+      {q:"A target hands you only a company name. What's the FIRST job of reconnaissance?",
+       o:["Encrypt their files","Build a picture of their attack surface from open sources","Install a backdoor","Delete their logs"], a:1,
+       e:"Recon is about mapping what exists — domains, subdomains, emails, exposed services — mostly from public data (OSINT). <span class='tool'>theHarvester</span>, <span class='tool'>Amass</span>, and <span class='tool'>SpiderFoot</span> automate this. <span class='blue'>Blue team:</span> minimize public footprint and monitor for scraping."},
+      {q:"Which tool is a search engine for internet-connected devices, used to find exposed services?",
+       o:["Photoshop","Shodan","Excel","OBS"], a:1,
+       e:"<span class='tool'>Shodan</span> indexes banners of internet-facing hosts — open ports, device types, versions. Recon gold for spotting exposed RDP, cameras, databases. <span class='blue'>Blue team:</span> audit your own org on Shodan regularly to see what attackers see."},
+      {q:"'Passive' recon differs from 'active' recon because passive recon…",
+       o:["Is illegal everywhere","Never touches the target directly, only third-party data","Always uses malware","Is faster at deleting data"], a:1,
+       e:"Passive recon (WHOIS, certificate transparency logs, Google dorking) leaves no trace on the target. Active recon (port scans) does. Pros start passive to stay quiet. <span class='blue'>Blue team:</span> active scans show up in network logs — that's your early-warning signal."},
+      {q:"Why do red teamers harvest employee emails and job titles during recon?",
+       o:["To send birthday cards","To model the org and plan social-engineering / phishing later","Emails aren't useful","To buy their stock"], a:1,
+       e:"Names, roles and email formats feed the next phases — who to target and how to sound legit. <span class='tool'>Recon-ng</span> and <span class='tool'>LinkedIn scrapers</span> gather this. <span class='blue'>Blue team:</span> train staff and limit what org-chart detail is public."}
+    ]},
+  {id:"resource", name:"Resource Development", ic:"🏗️", color:"var(--cyan)",
+    blurb:"Build the infrastructure and capabilities you'll need: domains, servers, payloads, phishing kits.",
+    q:[
+      {q:"In Resource Development, an operator registers a look-alike domain mostly to…",
+       o:["Sell it for profit","Host phishing pages / C2 that look legitimate to the target","Improve their SEO","Get a tax break"], a:1,
+       e:"Attackers stand up infrastructure in advance — typo-squatted domains, redirectors, mail servers — so later phases blend in. <span class='blue'>Blue team:</span> monitor newly-registered look-alike domains of your brand (certificate transparency + domain-monitoring services)."},
+      {q:"A phishing-simulation framework used by red teams (and defenders) to build and track campaigns is…",
+       o:["Gophish","Spotify","Zoom","Notepad"], a:0,
+       e:"<span class='tool'>Gophish</span> is an open-source phishing framework — craft emails, clone landing pages, track who clicks. Defenders use it for awareness testing too. <span class='blue'>Blue team:</span> run your own sims so real ones land softer."},
+      {q:"Why is 'domain categorization/aging' part of resource development?",
+       o:["Older/categorized domains are less likely to be blocked by web filters","Old domains load faster","It's required by law","It encrypts traffic"], a:0,
+       e:"Fresh domains get flagged by proxies. Operators age and categorize domains so traffic sails past content filters. <span class='blue'>Blue team:</span> don't trust a domain just because it's 'Business' categorized — inspect behavior, not reputation alone."},
+      {q:"What is a 'redirector' in attacker infrastructure?",
+       o:["A tool that forwards traffic to hide the real C2 server's address","A GPS device","A type of firewall for defenders only","A password manager"], a:0,
+       e:"Redirectors sit between victims and the real command server, so burning one doesn't expose the operator's core infra. <span class='blue'>Blue team:</span> this is why blocking a single IP rarely kills a capable adversary — map the whole chain."}
+    ]},
+  {id:"access", name:"Initial Access", ic:"🚪", color:"var(--amber)",
+    blurb:"Get the first foothold inside — usually through people, not zero-days.",
+    q:[
+      {q:"What's the single most common way attackers get initial access in the real world?",
+       o:["Movie-style zero-day hacking","Phishing / social engineering a human","Cutting network cables","Guessing from orbit"], a:1,
+       e:"Most breaches start with a person clicking something. Phishing, malicious attachments, and fake login pages beat exotic exploits on cost. <span class='blue'>Blue team:</span> MFA + user training + email filtering block the majority here."},
+      {q:"'Valid Accounts' as an initial-access technique means the attacker…",
+       o:["Creates a fake company","Logs in with legitimate stolen or leaked credentials","Only uses admin accounts","Invents a new protocol"], a:1,
+       e:"Reusing leaked/purchased creds (from breaches or infostealers) means no exploit needed — they just log in. <span class='blue'>Blue team:</span> enforce MFA everywhere, watch for impossible-travel logins, and check creds against breach corpuses."},
+      {q:"An attacker-in-the-middle phishing kit that can relay MFA to defeat it is dangerous because…",
+       o:["It makes websites prettier","It can capture session tokens, bypassing one-time codes","It speeds up your WiFi","It's only theoretical"], a:1,
+       e:"Reverse-proxy phishing (the class of tooling like EvilGinx) relays the real login and steals the authenticated session cookie — so even MFA can be bypassed. <span class='blue'>Blue team:</span> phishing-resistant MFA (FIDO2/passkeys) defeats this; SMS codes don't."},
+      {q:"Why do attackers prefer a foothold on a normal user's laptop over the main server?",
+       o:["Laptops have better graphics","It's lower-profile and a stepping stone to escalate/move laterally","Servers can't be hacked","Laptops hold all the money"], a:1,
+       e:"A single user endpoint is quiet and expendable — it's the beachhead for later phases. <span class='blue'>Blue team:</span> endpoint detection (EDR) on every workstation, not just servers, catches the beachhead."}
+    ]},
+  {id:"exec", name:"Execution", ic:"⚙️", color:"var(--neon)",
+    blurb:"Run your code on the compromised machine — the moment intent becomes action.",
+    q:[
+      {q:"'Living off the land' execution means attackers prefer to…",
+       o:["Camp outside the office","Abuse built-in, trusted tools (like PowerShell, WMI) instead of dropping obvious malware","Only attack farms","Use floppy disks"], a:1,
+       e:"Using signed, native binaries (LOLBins) blends in with normal admin activity and dodges signature-based AV. <span class='blue'>Blue team:</span> script-block logging and behavioral EDR catch native tools used abnormally."},
+      {q:"On Windows, which built-in tool is most abused for attacker execution?",
+       o:["Calculator","PowerShell","Solitaire","Paint"], a:1,
+       e:"<span class='tool'>PowerShell</span> is powerful, present everywhere, and trusted — ideal for execution. That's why defenders obsess over it. <span class='blue'>Blue team:</span> enable Constrained Language Mode, AMSI, and transcript logging."},
+      {q:"Why is a macro-enabled Office document a classic execution vector?",
+       o:["Macros can run code when a user opens the file and clicks 'Enable'","Documents are encrypted by default","Office can't run code","It prints money"], a:0,
+       e:"Document macros bridge 'user opened a file' to 'code is running.' <span class='blue'>Blue team:</span> block macros from the internet by policy — Microsoft now does by default, which gutted this technique."},
+      {q:"What does AMSI (Antimalware Scan Interface) do, defensively?",
+       o:["Nothing","Lets security products inspect scripts/commands at runtime, even if obfuscated in memory","Speeds up boot","Is an attacker tool only"], a:1,
+       e:"<span class='blue'>AMSI</span> gives AV a hook to scan script content as it's actually executed, defeating simple on-disk obfuscation. Attackers in turn research AMSI bypasses — a constant cat-and-mouse. Knowing it exists is key blue-team literacy."}
+    ]},
+  {id:"persist", name:"Persistence", ic:"🔁", color:"var(--cyan)",
+    blurb:"Survive reboots and password changes so you don't lose access.",
+    q:[
+      {q:"The whole point of persistence is to ensure that…",
+       o:["The attack is faster","Access survives reboots, logoffs, and credential resets","Files get bigger","The target gets an email"], a:1,
+       e:"A foothold you lose on reboot is worthless. Persistence re-establishes access automatically. <span class='blue'>Blue team:</span> baseline autoruns, scheduled tasks and services — new ones are prime hunting ground."},
+      {q:"Which of these is a classic persistence mechanism on Windows?",
+       o:["A scheduled task or registry 'Run' key that relaunches the payload","Changing the wallpaper","Closing a browser tab","Buying a domain"], a:0,
+       e:"Scheduled Tasks, Run keys, services, and startup folders all auto-execute code at boot/login. <span class='blue'>Blue team:</span> tools like <span class='tool'>Autoruns</span> and Sysmon event IDs surface these quickly."},
+      {q:"Why is persistence considered 'noisy' and risky for attackers?",
+       o:["It makes beeping sounds","Each mechanism leaves artifacts defenders can detect and hunt","It's always encrypted","It can't be removed"], a:1,
+       e:"Every persistence foothold is evidence. Skilled operators use the minimum necessary. <span class='blue'>Blue team:</span> threat-hunt for anomalous autoruns; one odd scheduled task can unravel a whole intrusion."},
+      {q:"A 'golden ticket' or forged-credential persistence targets which system?",
+       o:["The coffee machine","Active Directory / Kerberos, to mint long-lived access","The printer tray","The guest WiFi"], a:1,
+       e:"Forging Kerberos tickets from domain secrets grants durable, hard-to-revoke access to AD. <span class='blue'>Blue team:</span> rotate the krbtgt account, monitor for anomalous ticket lifetimes, and protect domain controllers fiercely."}
+    ]},
+  {id:"privesc", name:"Privilege Escalation", ic:"⬆️", color:"var(--amber)",
+    blurb:"Turn a low-privilege foothold into admin / root.",
+    q:[
+      {q:"Privilege escalation is the move from…",
+       o:["Admin back to guest","A limited account to higher privileges (admin/root/SYSTEM)","One country to another","Day shift to night shift"], a:1,
+       e:"You rarely land as admin. PrivEsc hunts misconfigurations — weak service permissions, unpatched kernels, sudo flaws — to climb. <span class='blue'>Blue team:</span> least-privilege + patching shrinks this attack surface dramatically."},
+      {q:"Which tools auto-enumerate a box for privilege-escalation paths?",
+       o:["linPEAS / winPEAS","iTunes","Zoom","Photoshop"], a:0,
+       e:"<span class='tool'>linPEAS</span> (Linux) and <span class='tool'>winPEAS</span> (Windows) scan for weak perms, creds in files, exploitable services. <span class='blue'>Blue team:</span> run them on your OWN hosts first — they're also a hardening checklist."},
+      {q:"A 'misconfigured service with weak permissions' leads to privesc because…",
+       o:["It looks ugly","A low-priv user can replace/alter what a high-priv service runs","Services can't be changed","It only affects printers"], a:1,
+       e:"If you can modify a binary or path a SYSTEM service executes, your code runs as SYSTEM. <span class='blue'>Blue team:</span> audit service permissions and unquoted service paths — cheap, high-impact hardening."},
+      {q:"Why do unpatched systems make privilege escalation easy?",
+       o:["They're lonely","Known kernel/OS vulns have public exploits that grant root/SYSTEM","Patches slow computers","They have no users"], a:1,
+       e:"Public exploits for known CVEs turn a foothold into full control in seconds. <span class='blue'>Blue team:</span> patch management is one of the highest-ROI defenses that exists."}
+    ]},
+  {id:"evasion", name:"Defense Evasion", ic:"🥷", color:"var(--purple)",
+    blurb:"Avoid and disable detection — AV, EDR, and logs.",
+    q:[
+      {q:"Defense evasion is primarily about…",
+       o:["Running away physically","Avoiding, blinding, or bypassing security tooling and logging","Making the UI dark mode","Faster downloads"], a:1,
+       e:"Obfuscation, disabling AV, clearing logs, and blending with normal traffic all serve one goal: don't get caught. <span class='blue'>Blue team:</span> tamper-protection on EDR + shipping logs off-host (so they can't be wiped locally) counters this."},
+      {q:"'Obfuscation' of a payload means…",
+       o:["Making it louder","Transforming the code so signatures/analysts can't easily read or match it","Translating it to French","Printing it"], a:1,
+       e:"Encoding, packing and renaming defeat static signatures. <span class='blue'>Blue team:</span> this is why behavior-based detection beats signatures — obfuscation changes the look, not the actions."},
+      {q:"Why do attackers try to clear or tamper with event logs?",
+       o:["To free disk space","To remove evidence of their activity from investigators","Logs cause bugs","For fun only"], a:1,
+       e:"No logs, no story. <span class='blue'>Blue team:</span> forward logs to a SIEM in real time and alert on log-clearing events (Windows Event ID 1102) — the deletion itself becomes the alert."},
+      {q:"What is 'EDR evasion'?",
+       o:["Evading taxes","Techniques to avoid or neutralize Endpoint Detection & Response agents","A type of email","Encrypting a drive"], a:1,
+       e:"EDR watches process behavior deeply, so operators research unhooking, BYOVD and in-memory tricks to dodge it. <span class='blue'>Blue team:</span> keep EDR updated, enable tamper protection, and don't rely on a single sensor."}
+    ]},
+  {id:"creds", name:"Credential Access", ic:"🔑", color:"var(--red)",
+    blurb:"Steal passwords, hashes, and tokens to unlock more of the network.",
+    q:[
+      {q:"The famous tool for extracting Windows credentials/hashes from memory is…",
+       o:["Mimikatz","WinRAR","Chrome","Steam"], a:0,
+       e:"<span class='tool'>Mimikatz</span> pulls plaintext passwords, hashes and Kerberos tickets from LSASS memory — a landmark credential-access tool. <span class='blue'>Blue team:</span> enable Credential Guard and LSASS protection; alert on LSASS access."},
+      {q:"'Pass-the-hash' works because…",
+       o:["Hashes smell nice","Some protocols accept the password's hash itself as proof, so you never need the plaintext","It's a breakfast food","Hashes are public"], a:1,
+       e:"If auth accepts the hash, cracking is unnecessary — you authenticate with the stolen hash directly. <span class='blue'>Blue team:</span> limit local-admin reuse (LAPS), segment the network, and disable legacy NTLM where possible."},
+      {q:"What does a password-cracking tool like Hashcat actually do?",
+       o:["Deletes passwords","Guesses the plaintext behind a captured hash using wordlists/GPU brute force","Resets your router","Encrypts files"], a:1,
+       e:"<span class='tool'>Hashcat</span> hammers captured hashes with rules and wordlists at GPU speed. <span class='blue'>Blue team:</span> long passphrases + slow hashing algorithms (bcrypt/argon2) make cracking impractical."},
+      {q:"'Responder' captures credentials on a network by…",
+       o:["Asking politely","Spoofing name-resolution (LLMNR/NBT-NS) responses to trick machines into sending hashes","Scanning barcodes","Sending faxes"], a:1,
+       e:"<span class='tool'>Responder</span> abuses chatty legacy name-resolution protocols to collect auth hashes. <span class='blue'>Blue team:</span> disable LLMNR and NBT-NS — a classic, high-value hardening step."}
+    ]},
+  {id:"discovery", name:"Discovery", ic:"🧭", color:"var(--neon)",
+    blurb:"Map the inside of the network now that you're in — users, hosts, trusts, shares.",
+    q:[
+      {q:"Internal 'discovery' is different from recon because it happens…",
+       o:["Before you ever touch the target","After the foothold — mapping the environment from the inside","Only on weekends","In the cloud only"], a:1,
+       e:"Discovery enumerates the internal terrain: domain users, groups, hosts, shares and trust relationships, to plan the next hop. <span class='blue'>Blue team:</span> internal enumeration is noisy — hunt for unusual LDAP/AD queries."},
+      {q:"Which tool maps Active Directory attack paths as a graph (who can reach Domain Admin)?",
+       o:["BloodHound","Minesweeper","Audacity","Slack"], a:0,
+       e:"<span class='tool'>BloodHound</span> visualizes AD relationships to reveal the shortest path to Domain Admin. <span class='blue'>Blue team:</span> run it yourself to find and cut those paths before an attacker walks them."},
+      {q:"Why is enumerating network shares a priority during discovery?",
+       o:["Shares often hold credentials, scripts, and sensitive data in plaintext","Shares are decorative","They speed up the CPU","Shares can't be read"], a:0,
+       e:"Open file shares leak passwords in scripts, config files and spreadsheets. <span class='blue'>Blue team:</span> least-privilege on shares and scan them for secrets before attackers do."},
+      {q:"Discovery of 'domain trusts' matters because…",
+       o:["Trust is a nice feeling","Trust relationships can let an attacker pivot between domains/forests","It changes the wallpaper","Trusts delete logs"], a:1,
+       e:"Mapping trusts shows where compromise of one domain can cascade into another. <span class='blue'>Blue team:</span> minimize and audit trust relationships; they're often forgotten and over-permissioned."}
+    ]},
+  {id:"lateral", name:"Lateral Movement", ic:"↔️", color:"var(--cyan)",
+    blurb:"Hop from machine to machine toward your objective.",
+    q:[
+      {q:"Lateral movement means…",
+       o:["Moving the mouse sideways","Using access on one host to reach and compromise others","Relocating offices","Dancing"], a:1,
+       e:"With creds and a map in hand, operators pivot host-to-host toward crown jewels. <span class='blue'>Blue team:</span> network segmentation + monitoring internal auth makes pivoting expensive and visible."},
+      {q:"A tool that executes commands across many hosts using captured creds/hashes is…",
+       o:["CrackMapExec","GarageBand","Firefox","Discord"], a:0,
+       e:"<span class='tool'>CrackMapExec</span> (and its successor NetExec) sprays creds across a network to find where they work and run commands. <span class='blue'>Blue team:</span> alert on one account authenticating to many hosts rapidly."},
+      {q:"Why is reused local-admin password a lateral-movement jackpot?",
+       o:["It's shorter","One stolen hash can unlock every machine that shares it","Admins like it","It encrypts traffic"], a:1,
+       e:"Identical local-admin creds mean compromise one = compromise all. <span class='blue'>Blue team:</span> Microsoft LAPS randomizes each machine's local-admin password, breaking the chain."},
+      {q:"'Pass-the-ticket' and 'PsExec' are associated with which phase?",
+       o:["Reconnaissance","Lateral Movement","Buying coffee","Resource Development"], a:1,
+       e:"Both are ways to authenticate to and run code on remote hosts — core lateral-movement tradecraft. <span class='blue'>Blue team:</span> watch for remote service creation and anomalous ticket use on internal hosts."}
+    ]},
+  {id:"collection", name:"Collection", ic:"📦", color:"var(--amber)",
+    blurb:"Gather the data you actually came for before taking it out.",
+    q:[
+      {q:"In the Collection phase, the attacker…",
+       o:["Collects stamps","Stages the target data (files, emails, keystrokes, screenshots) for later theft","Buys servers","Patches the system"], a:1,
+       e:"Before exfiltration, operators locate and bundle the valuable data — intellectual property, PII, emails. <span class='blue'>Blue team:</span> DLP and honeytokens flag when sensitive data is being gathered or touched."},
+      {q:"Why do attackers compress and stage data into one archive before exfil?",
+       o:["It's tidier","Fewer, bundled transfers are easier to move and hide than many small ones","Archives are undeletable","It doubles the data"], a:1,
+       e:"A single staged archive streamlines exfil and reduces noise. <span class='blue'>Blue team:</span> alert on large archives appearing in temp dirs and on unusual data access volumes."},
+      {q:"A 'keylogger' is a collection tool that…",
+       o:["Logs firewood","Records keystrokes to capture credentials and messages","Speeds up typing","Blocks the keyboard"], a:1,
+       e:"Keyloggers harvest everything typed — passwords, chats, card numbers. <span class='blue'>Blue team:</span> EDR behavioral detection + hardware MFA reduce the value of captured keystrokes."},
+      {q:"'Honeytokens' help defenders in the collection phase by…",
+       o:["Being sweet","Planting fake juicy data that alerts the moment it's accessed","Slowing the network","Encrypting backups"], a:1,
+       e:"Fake credentials/files that no legitimate user should ever touch become tripwires. <span class='blue'>Blue team:</span> scatter honeytokens in shares and AD — access = high-confidence intrusion signal."}
+    ]},
+  {id:"c2", name:"Command & Control", ic:"📡", color:"var(--purple)",
+    blurb:"Keep a remote channel open to drive the compromised hosts.",
+    q:[
+      {q:"Command and Control (C2) is…",
+       o:["A dance move","The channel an operator uses to remotely issue commands to compromised hosts","A type of CPU","A government agency"], a:1,
+       e:"C2 is the lifeline — the implant 'beacons' home and receives tasking. <span class='blue'>Blue team:</span> hunting anomalous outbound beaconing patterns is a primary way intrusions get caught."},
+      {q:"Which of these is a well-known (commercial or open-source) C2 framework?",
+       o:["Cobalt Strike / Sliver / Mythic","Microsoft Word","VLC","WinZip"], a:0,
+       e:"<span class='tool'>Cobalt Strike</span> (commercial, heavily abused), <span class='tool'>Sliver</span> and <span class='tool'>Mythic</span> (open-source) are major C2 platforms. <span class='blue'>Blue team:</span> learn their default beacon signatures — many detections key off them."},
+      {q:"Why do C2 implants 'beacon' on an interval with jitter instead of staying constantly connected?",
+       o:["To save battery","To blend with normal traffic and avoid pattern detection","To be polite","Constant connections are impossible"], a:1,
+       e:"Randomized check-in timing (jitter) mimics benign traffic and frustrates signature-based detection. <span class='blue'>Blue team:</span> beacon analysis looks for regular-ish callbacks to rare destinations despite the jitter."},
+      {q:"'Domain fronting' / HTTPS C2 hides traffic by…",
+       o:["Making it invisible to physics","Routing C2 through trusted CDNs/HTTPS so it looks like normal web traffic","Using the postal service","Turning off the internet"], a:1,
+       e:"Riding trusted infrastructure makes malicious traffic look legitimate. <span class='blue'>Blue team:</span> TLS inspection, and alerting on odd destinations, help — though this is a genuinely hard detection problem."}
+    ]},
+  {id:"exfil", name:"Exfiltration", ic:"📤", color:"var(--red)",
+    blurb:"Get the stolen data out without tripping alarms.",
+    q:[
+      {q:"Exfiltration is the phase where the attacker…",
+       o:["Enters the building","Moves the stolen data out of the victim environment","Writes a report","Installs updates"], a:1,
+       e:"The payoff phase: collected data leaves the network. <span class='blue'>Blue team:</span> egress monitoring + DLP on outbound channels is the last line to catch theft in progress."},
+      {q:"Why is 'DNS tunneling' a sneaky exfiltration channel?",
+       o:["DNS is rarely blocked and often unmonitored, so data can be smuggled inside queries","DNS is encrypted by law","It's faster than fiber","Nobody uses DNS"], a:0,
+       e:"Nearly every network allows DNS out, so hiding data in DNS queries evades many controls. <span class='blue'>Blue team:</span> baseline DNS volume per host and alert on abnormally long/frequent queries to rare domains."},
+      {q:"'Low and slow' exfiltration means…",
+       o:["Cooking the data","Trickling data out in small amounts to stay under detection thresholds","Using dial-up only","Exfil during lunch"], a:1,
+       e:"Dumping terabytes at once trips alarms; slow drips hide in the noise. <span class='blue'>Blue team:</span> look at cumulative transfer volumes over time, not just single large spikes."},
+      {q:"Which defensive control most directly targets exfiltration?",
+       o:["Antivirus on the printer","Data Loss Prevention (DLP) + egress filtering","Brighter monitors","Faster CPUs"], a:1,
+       e:"DLP inspects outbound data for sensitive patterns; egress filtering limits where hosts can send data. <span class='blue'>Blue team:</span> default-deny outbound to the internet for servers that have no business talking out."}
+    ]},
+  {id:"impact", name:"Impact", ic:"💥", color:"var(--red)",
+    blurb:"The final objective — destroy, encrypt, or disrupt. (Here, studied to defend.)",
+    q:[
+      {q:"The 'Impact' phase of the lifecycle refers to…",
+       o:["A motivational speech","Actions that destroy, encrypt, or disrupt systems/data to achieve the goal","Impact fonts","Physical collisions"], a:1,
+       e:"Ransomware encryption, data destruction (wipers), and denial-of-service all live here — the adversary's end goal. <span class='blue'>Blue team:</span> tested, offline, immutable backups are the single biggest ransomware mitigation."},
+      {q:"Why are reliable offline/immutable backups the top defense against ransomware impact?",
+       o:["They look professional","If data is encrypted, you restore instead of paying","Backups prevent clicking","They speed up the network"], a:1,
+       e:"Recovery breaks the extortion leverage — if you can restore, encryption loses its power. <span class='blue'>Blue team:</span> follow 3-2-1, keep one copy offline/immutable, and actually TEST restores."},
+      {q:"'Double extortion' ransomware adds pressure by…",
+       o:["Encrypting twice","Stealing data first, then threatening to leak it even if you restore from backup","Charging tax","Deleting the ransom note"], a:1,
+       e:"Exfil + encryption means backups alone don't save your secrets from being published. <span class='blue'>Blue team:</span> this is why preventing exfiltration (earlier phases) matters even if you can recover files."},
+      {q:"Studying the Impact phase as a defender is valuable because…",
+       o:["It's entertaining","Understanding the adversary's end goal lets you prioritize what to protect and rehearse incident response","Impact can't be stopped","It's required to graduate"], a:1,
+       e:"Working backward from likely impact focuses defense and sharpens your incident-response playbook. <span class='blue'>Blue team:</span> run tabletop exercises simulating ransomware day-zero — practice beats panic."}
+    ]}
+];
+
+/* ---- Academy lessons: teach → example → practice (quiz last) ---- */
+const LESSONS = {
+  recon:{
+    intro:"Reconnaissance is quietly building a picture of a target before touching it — domains, subdomains, employees, exposed services — mostly from public sources (OSINT).",
+    teach:"Think of recon as <b>looking before you knock</b>. Before any 'hacking,' you gather public facts: company websites, job posts, DNS records, and what internet scanners already indexed. <b>Passive</b> recon only uses third-party data (WHOIS, certificate logs, search engines) — you never talk to the target. <b>Active</b> recon (like a port scan) does touch them and can show up in their logs. Beginners start passive so they learn the map without making noise.",
+    example:[
+      {n:"SCENE",t:"Client gives you only a company name: \"Acme Dynamics.\" Your job is a picture of their attack surface — not a break-in."},
+      {n:"STEP 1",t:"List public domains and emails from open sources (search, certificate transparency). No packets to Acme yet."},
+      {n:"STEP 2",t:"Check what internet search engines for devices already show (exposed SSH, RDP, cameras). Still mostly passive."},
+      {n:"CODE IDEA",code:"// Simulated scan results → keep hosts with SSH (port 22)\nreturn env.hosts\n  .filter(h => h.ports.includes(22))\n  .map(h => h.ip);",t:"In Code Lab you'll filter a fake scan the same way: keep only IPs that expose a service you care about."},
+      {n:"DEFEND",t:"Search your own org the same way attackers would. Shrink public detail and alert on loud active scans."}
+    ],
+    practice:{kind:"blank",prompt:"Fill the blank: ________ recon never touches the target — it only uses third-party / public data.",answer:"passive",alts:["passive recon"],placeholder:"one word…",hint:"Opposite of active (port scans).",explain:"Passive = public/third-party only. Active = you probe the target and may leave logs."},
+    tools:[["theHarvester","emails, names & subdomains from public sources"],["Amass","deep subdomain/attack-surface mapping"],["Shodan","search engine for exposed internet-connected devices"],["SpiderFoot","automated OSINT aggregation"],["Recon-ng","modular web-recon framework"]],
+    defend:"Audit your own footprint (search yourself on Shodan), minimize public org-chart detail, and watch logs for active scanning — it's an early warning."},
+  resource:{
+    intro:"Resource Development is building the infrastructure and tooling you'll need later — domains, mail, phishing kits, redirectors — stood up before anyone touches the target.",
+    teach:"Operators don't improvise mid-operation. They <b>prep infrastructure first</b>: look-alike domains, mail servers, redirectors that hide the real backend, and kits that track who clicks. Fresh domains get blocked more often, so aging/categorization is part of the prep. You are learning the <i>concepts</i> defenders watch for — not how to run a real campaign.",
+    example:[
+      {n:"SCENE",t:"Before any email is sent, someone registers paypa1-secure.com (look-alike) and points it at a landing page."},
+      {n:"STEP 1",t:"Stand up the domain + page + tracking. Nothing hits the victim yet — this is resource development."},
+      {n:"STEP 2",t:"A redirector sits in front so burning one IP doesn't reveal the real server."},
+      {n:"CODE IDEA",code:"// Flag freshly registered lookalikes\nreturn env.domains\n  .filter(d => d.ageDays < 30)\n  .map(d => d.name);",t:"Defenders (and red teams) hunt young look-alike domains the same way."},
+      {n:"DEFEND",t:"Watch new registrations of your brand. Don't trust a domain just because a filter categorized it as 'Business.'"}
+    ],
+    practice:{kind:"blank",prompt:"A ________ sits between victims and the real C2 so burning one address doesn't expose the core server.",answer:"redirector",alts:["redirectors","a redirector"],placeholder:"infrastructure term…",hint:"It forwards traffic and hides the real backend.",explain:"Redirectors forward traffic so the real command server stays hidden if one hop is blocked."},
+    tools:[["Gophish","open-source phishing campaign framework"],["Redirectors","forward traffic to hide the real C2 server"],["Domain aging/categorization","makes domains sail past web filters"],["C2 infra","servers the implants will call home to"]],
+    defend:"Monitor newly-registered look-alikes of your brand (certificate transparency + domain monitoring). Don't trust a domain just because it's 'categorized' — judge behavior."},
+  access:{
+    intro:"Initial Access is the first foothold — usually a person, not a movie zero-day: phishing, bad attachments, or logging in with stolen credentials.",
+    teach:"Most breaches start with a human action: click, open, or reuse a leaked password. <b>Valid accounts</b> means the attacker just logs in with real creds — no exploit needed. MFA helps, but some phishing relays the real login and steals the <b>session token</b>. Macros in Office docs were a classic 'open file → run code' bridge. You're learning how footholds happen so you can spot and stop them.",
+    example:[
+      {n:"SCENE",t:"An email looks like IT: 'Reset your password.' The link goes to a fake page that looks real."},
+      {n:"STEP 1",t:"User types username + password (+ maybe MFA). The page relays or captures what it needs."},
+      {n:"STEP 2",t:"Attacker now has a foothold account or session — Initial Access complete. Next phases escalate from here."},
+      {n:"CODE IDEA",code:"// Spot spoofed mail: sender domain ≠ link domain\nreturn env.emails\n  .filter(m => m.fromDomain !== m.linkDomain)\n  .map(m => m.id);",t:"A simple mismatch rule catches a huge class of phishing in training sims."},
+      {n:"DEFEND",t:"Prefer FIDO2/passkeys, block internet macros, filter mail, train people to check the real link target."}
+    ],
+    practice:{kind:"blank",prompt:"'Valid Accounts' as initial access means the attacker logs in with ________ credentials (stolen/leaked), not a brand-new exploit.",answer:"legitimate",alts:["stolen","leaked","real","valid","legitimate stolen"],placeholder:"what kind of credentials?…",hint:"They're real accounts — just not the attacker's.",explain:"Valid Accounts = reuse real stolen/leaked logins. No fancy exploit required."},
+    tools:[["Phishing kits","fake login pages that harvest creds"],["Valid accounts","leaked/purchased credentials — just log in"],["Reverse-proxy phishing","relays real login to steal the MFA session token"],["Malicious macros","document that runs code on 'Enable'"]],
+    defend:"Phishing-resistant MFA (FIDO2/passkeys) beats token theft; SMS codes don't. Block internet macros, filter email, train staff."},
+  exec:{
+    intro:"Execution is running attacker code on the compromised machine — intent becomes action on the host.",
+    teach:"Once someone has a foothold, they need to <b>run code</b>. Skilled operators prefer <b>living off the land</b>: abuse tools already on the box (PowerShell, WMI, signed Windows helpers) so they blend with normal admin work. Office macros bridge 'user opened a file' to 'code is running.' Defenders use AMSI and script logging to inspect what actually executes.",
+    example:[
+      {n:"SCENE",t:"A user enables macros in a document. Word launches PowerShell — that's execution."},
+      {n:"STEP 1",t:"Parent process = Office app. Child = script host (PowerShell/mshta). That parent/child pair is a classic detection."},
+      {n:"STEP 2",t:"'LOLBins' are legitimate signed binaries used for unexpected ends — trusted name, untrusted behavior."},
+      {n:"CODE IDEA",code:"// Flag LOLBin spawned by Office\nreturn env.events\n  .filter(x => env.lolbins.includes(x.proc)\n            && env.office.includes(x.parent))\n  .map(x => x.id);",t:"EDR rules often look exactly like this: suspicious child + Office parent."},
+      {n:"DEFEND",t:"Script-block logging, Constrained Language Mode, AMSI, and behavioral EDR."}
+    ],
+    practice:{kind:"blank",prompt:"'Living off the land' means abusing ________ built-in tools instead of dropping obvious malware.",answer:"trusted",alts:["signed","native","existing","built-in","legitimate"],placeholder:"trusted / signed / native…",hint:"They're already on the OS and look 'normal.'",explain:"LOLBins and native shells blend with admin activity and dodge simple malware signatures."},
+    tools:[["PowerShell","powerful, trusted, everywhere — the #1 abused tool"],["LOLBins","signed native binaries used for malicious ends"],["Office macros","bridge 'opened a file' to 'running code'"],["AMSI (defensive)","lets AV scan scripts at runtime"]],
+    defend:"Enable script-block logging, Constrained Language Mode, and AMSI; behavioral EDR catches native tools used abnormally."},
+  persist:{
+    intro:"Persistence keeps access alive across reboots, logoffs, and password resets — so a foothold isn't a one-shot.",
+    teach:"A shell that dies on reboot is useless for a long operation. Persistence means something auto-starts again: a scheduled task, a Run key, a service, or (in advanced AD cases) forged tickets. Every method leaves an <b>artifact</b> defenders can baseline and hunt. Good training focuses on recognizing those artifacts — not planting them on real systems.",
+    example:[
+      {n:"SCENE",t:"Host reboots overnight. Without persistence, yesterday's foothold is gone."},
+      {n:"STEP 1",t:"Something in autoruns relaunches a program at login/boot."},
+      {n:"STEP 2",t:"Defenders list autoruns and ask: what is new, and is it signed?"},
+      {n:"CODE IDEA",code:"// Unsigned autoruns deserve a second look\nreturn env.autoruns\n  .filter(a => !a.signed)\n  .map(a => a.name);",t:"Legit software is usually signed; unsigned autostart entries are hunting gold."},
+      {n:"DEFEND",t:"Baseline tasks/services/Run keys. Alert on new ones. Protect domain controllers fiercely."}
+    ],
+    practice:{kind:"blank",prompt:"Name one classic Windows persistence mechanism: a ________ task that relaunches a program on a trigger.",answer:"scheduled",alts:["schedule","scheduled task","schtask","schtasks"],placeholder:"scheduled…",hint:"Windows Task Scheduler.",explain:"Scheduled Tasks (and Run keys / services) auto-start code — classic persistence artifacts."},
+    tools:[["Scheduled Tasks","auto-run payload on a trigger"],["Registry Run keys","launch at login"],["Services","run code at boot as SYSTEM"],["Golden Ticket","forged Kerberos tickets for durable AD access"],["Autoruns (defensive)","lists every auto-start entry"]],
+    defend:"Baseline autoruns/tasks/services; new ones are prime hunting ground. Rotate krbtgt, watch Kerberos ticket lifetimes, protect DCs."},
+  privesc:{
+    intro:"Privilege Escalation turns a limited account into admin/root/SYSTEM by abusing misconfigurations and missing patches.",
+    teach:"You almost never land as full admin. PrivEsc is the climb: weak service permissions, credentials left in files, unpatched bugs. A service that runs as SYSTEM whose binary a normal user can overwrite is a textbook path — your code would run as SYSTEM. Tools like winPEAS/linPEAS <i>enumerate</i> those gaps; defenders should run them on their own boxes as a hardening checklist.",
+    example:[
+      {n:"SCENE",t:"You're a standard user on WIN-SRV01. You need SYSTEM for the next step."},
+      {n:"STEP 1",t:"List services. Ask: can I write the binary? Does it run as SYSTEM?"},
+      {n:"STEP 2",t:"Both true → conceptual privilege path. (In labs you own — never on systems you aren't authorized to test.)"},
+      {n:"CODE IDEA",code:"return env.services\n  .filter(s => s.writable && s.runsAs === 'SYSTEM')\n  .map(s => s.name);",t:"Both conditions matter: writable + high privilege."},
+      {n:"DEFEND",t:"Least privilege, patching, and fixing service ACLs — cheap, high impact."}
+    ],
+    practice:{kind:"snippet",prompt:"Complete the filter: keep services that are writable AND run as SYSTEM. Replace ____ with the right property check.",
+      starter:"env.services.filter(s => s.writable && s.____ === 'SYSTEM')",
+      blankAnswers:["runsAs","runsas"],
+      placeholder:"property name…",
+      hint:"Look at the object fields: writable, runsAs, name.",
+      explain:"runsAs tells you the security context. Combined with writable, it's the classic weak-service pattern."},
+    tools:[["winPEAS / linPEAS","auto-enumerate privesc paths"],["PowerUp","Windows privesc checks"],["Service misconfigs","replace what a SYSTEM service runs"],["Unpatched CVEs","public exploits → instant root"]],
+    defend:"Least-privilege + patch management are the highest-ROI defenses. Run PEAS on your own hosts as a hardening checklist."},
+  evasion:{
+    intro:"Defense Evasion is avoiding or blinding security tools and logs — obfuscation, tampering, clearing evidence.",
+    teach:"Once code is running, operators try not to get caught: scramble how malware looks (obfuscation), disable sensors, or wipe logs. Clearing Windows event logs often creates Event ID 1102 — the deletion itself becomes the alert if you ship logs off-host. Behavior-based detection beats signatures because obfuscation changes appearance, not actions.",
+    example:[
+      {n:"SCENE",t:"A payload is base64-encoded on the wire so shallow scanners see gibberish."},
+      {n:"STEP 1",t:"Analysts decode it to recover the real command — training uses safe, simulated blobs."},
+      {n:"CODE IDEA",code:"// Decode a base64 training blob in the browser\nreturn atob(env.blob);",t:"atob() turns encoded text back into readable text for analysis practice."},
+      {n:"STEP 2",t:"Meanwhile defenders forward logs to a SIEM so local wiping can't erase the story."},
+      {n:"DEFEND",t:"Tamper-protect EDR, alert on log clears, prefer behavior over static signatures."}
+    ],
+    practice:{kind:"blank",prompt:"Transforming code so signatures can't easily match it is called ________.",answer:"obfuscation",alts:["obfuscating","packing","obfuscate"],placeholder:"o…",hint:"Making it hard to read/match.",explain:"Obfuscation/packing changes the look so static signatures fail; behavior still gives defenders a chance."},
+    tools:[["Obfuscation/packing","defeat static signatures"],["Log clearing","remove evidence (Event ID 1102)"],["EDR evasion","unhooking, BYOVD, in-memory tricks"],["AMSI bypass","dodge runtime script scanning"]],
+    defend:"Tamper-protect EDR, ship logs off-host in real time (alert on log-clearing), and prefer behavior-based detection over signatures."},
+  creds:{
+    intro:"Credential Access is stealing passwords, hashes, and tokens — often you don't need plaintext; the hash can be enough.",
+    teach:"Credentials unlock lateral movement. Memory dumps, spoofed network name resolution, and offline cracking are common themes in training materials. <b>Pass-the-hash</b> means authenticating with a stolen hash without cracking it. Defenders harden LSASS, disable noisy legacy name-resolution, enforce long passphrases, and use LAPS so every local admin password is unique.",
+    example:[
+      {n:"SCENE",t:"Auth logs show one IP failing against many usernames — credential stuffing.",},
+      {n:"STEP 1",t:"Count failed logins per IP. Threshold (e.g. ≥5) flags the bot."},
+      {n:"CODE IDEA",code:"var counts = {};\nenv.logins.forEach(l => {\n  if (!l.ok) counts[l.ip] = (counts[l.ip]||0) + 1;\n});\nreturn Object.keys(counts).filter(ip => counts[ip] >= 5);",t:"A simple tally is the core of a real stuffing detection."},
+      {n:"DEFEND",t:"Credential Guard, disable LLMNR/NBT-NS, MFA, LAPS, slow hashing for stored passwords."}
+    ],
+    practice:{kind:"blank",prompt:"Authenticating with a stolen NTLM hash without cracking it is called pass-the-________.",answer:"hash",alts:["pth"],placeholder:"hash…",hint:"PtH.",explain:"Pass-the-hash reuses the hash as a credential — cracking optional."},
+    tools:[["Mimikatz","extract creds/hashes/tickets from LSASS memory"],["Hashcat","GPU-crack captured hashes"],["Responder","spoof LLMNR/NBT-NS to capture hashes"],["Pass-the-hash","authenticate with the hash, no cracking"]],
+    defend:"Credential Guard + LSASS protection, disable LLMNR/NBT-NS, enforce long passphrases & slow hashing (argon2/bcrypt), use LAPS."},
+  discovery:{
+    intro:"Discovery maps the inside after a foothold: users, groups, hosts, shares, trusts — planning the next hop.",
+    teach:"Outside recon was the public map. Discovery is the <b>internal</b> map: who is admin, which shares hold secrets, how domains trust each other. BloodHound-style graphs show paths to Domain Admin. This phase is noisy in real networks — unusual LDAP queries are a hunting signal. Run the same ideas on systems you're authorized to assess.",
+    example:[
+      {n:"SCENE",t:"You're on one workstation. You need to know who the Domain Admins are."},
+      {n:"STEP 1",t:"Enumerate users and group membership (conceptually — directory queries)."},
+      {n:"CODE IDEA",code:"return env.users\n  .filter(u => u.groups.includes('Domain Admins'))\n  .map(u => u.name);",t:"Filter the directory dump to privileged accounts — same logic as graph tools, tiny scale."},
+      {n:"DEFEND",t:"Hunt odd LDAP volume from non-admin hosts. Minimize Domain Admins. Scan shares for secrets."}
+    ],
+    practice:{kind:"snippet",prompt:"Keep users in Domain Admins. Replace ____ with the method that checks if a value is in an array.",
+      starter:"u.groups.____('Domain Admins')",
+      blankAnswers:["includes","indexOf"],
+      placeholder:"includes…",
+      hint:"Modern JS: array.____(value)",
+      explain:"includes (or indexOf > -1) tests membership — core of 'is this user privileged?'"},
+    tools:[["BloodHound","graphs AD paths to Domain Admin"],["Share enumeration","shares leak passwords & scripts"],["AD user/group enum","who's who, who's privileged"],["Domain trusts","where compromise can cascade"]],
+    defend:"Internal enumeration is noisy — hunt unusual LDAP/AD queries. Run BloodHound yourself and cut the paths; scan shares for secrets."},
+  lateral:{
+    intro:"Lateral Movement hops host-to-host toward the objective using captured credentials and your internal map.",
+    teach:"One foothold isn't the goal. Lateral movement reuses creds/tickets to reach richer hosts. If every server shares the same local-admin password, one hash opens the fleet. Defenders segment networks, deploy LAPS (unique local admin passwords), and alert when one account hits many hosts quickly.",
+    example:[
+      {n:"SCENE",t:"Account svc_adm authenticates to h1, h2, h3, h4 in a short window."},
+      {n:"STEP 1",t:"Count DISTINCT hosts per user. ≥4 fast is a lateral-movement fingerprint in training rules."},
+      {n:"CODE IDEA",code:"var seen = {};\nenv.auths.forEach(a => {\n  (seen[a.user] = seen[a.user] || {})[a.host] = 1;\n});\nreturn Object.keys(seen)\n  .filter(u => Object.keys(seen[u]).length >= 4);",t:"Sets per user → count keys → flag spreaders."},
+      {n:"DEFEND",t:"Segmentation + LAPS + one-to-many auth alerts."}
+    ],
+    practice:{kind:"blank",prompt:"________ gives each machine a unique local-admin password so one stolen hash doesn't open every box.",answer:"laps",alts:["windows laps","microsoft laps"],placeholder:"LAPS…",hint:"Local Administrator Password Solution.",explain:"LAPS randomizes local admin passwords per host — kills password reuse lateral movement."},
+    tools:[["CrackMapExec / NetExec","spray creds across hosts, run commands"],["PsExec","execute on remote hosts"],["Pass-the-ticket","reuse Kerberos tickets"],["Reused local-admin","one hash unlocks every matching box"]],
+    defend:"Segment the network, deploy LAPS (unique local-admin passwords), and alert when one account authenticates to many hosts fast."},
+  collection:{
+    intro:"Collection gathers the target data — files, mail, keystrokes, screenshots — and often stages it into one archive before exfil.",
+    teach:"After mapping and moving, adversaries collect what they came for and <b>stage</b> it (zip/rar in a temp folder). Defenders plant <b>honeytokens</b> — fake juicy files nobody should open — so any access is a high-confidence alert. DLP watches unusual volumes of sensitive reads.",
+    example:[
+      {n:"SCENE",t:"You planted /it/domain_admin_creds.txt as a trap. No real admin uses it."},
+      {n:"STEP 1",t:"File-access log shows user 'intruder' opened that path."},
+      {n:"CODE IDEA",code:"var caught = {};\nenv.hits.forEach(h => {\n  if (env.honey.includes(h.file)) caught[h.user] = 1;\n});\nreturn Object.keys(caught);",t:"Any touch on a honey file → flag the user."},
+      {n:"DEFEND",t:"Honeytokens + DLP + alert on huge archives in temp dirs."}
+    ],
+    practice:{kind:"blank",prompt:"Fake files that alert when touched are called ________.",answer:"honeytokens",alts:["honey tokens","honeytoken","honeyfiles","canaries","canary files"],placeholder:"honey…",hint:"Honey + tokens.",explain:"Honeytokens/canaries are tripwires — legitimate users never need them."},
+    tools:[["Data staging","bundle valuable data for easy theft"],["Keyloggers","capture typed creds and messages"],["Screen capture","grab what's on screen"],["Honeytokens (defensive)","fake data that alerts on access"]],
+    defend:"DLP + honeytokens flag collection. Alert on large archives appearing in temp dirs and on unusual data-access volumes."},
+  c2:{
+    intro:"Command & Control is the remote channel that drives compromised hosts — implants beacon home and receive tasking.",
+    teach:"An implant calls home on a timer (a <b>beacon</b>), sometimes with <b>jitter</b> so it's not perfectly metronomic. Human browsing is irregular; beacons are suspiciously steady. Training hunts equal gaps between callback times. Real C2 frameworks exist; here you only practice the detection math on fake ping lists.",
+    example:[
+      {n:"SCENE",t:"Pings at 10s, 70s, 130s, 190s, 250s — gaps of 60."},
+      {n:"STEP 1",t:"Compute gaps. If all nearly equal → report the interval; else 0."},
+      {n:"CODE IDEA",code:"var gaps = [];\nfor (var i = 1; i < p.length; i++)\n  gaps.push(p[i] - p[i-1]);\nvar steady = gaps.every(g => Math.abs(g - gaps[0]) <= 1);\nreturn steady ? gaps[0] : 0;",t:"Regular gaps ≈ beacon. That's the hunter's intuition in code."},
+      {n:"DEFEND",t:"Hunt rare destinations with regular-ish callbacks; inspect TLS; learn default tool profiles."}
+    ],
+    practice:{kind:"blank",prompt:"An implant's regular check-in to its controller is called ________.",answer:"beaconing",alts:["beacon","a beacon","beacons"],placeholder:"beacon…",hint:"Like a lighthouse, on a timer.",explain:"Beaconing = periodic callbacks. Jitter randomizes timing a bit to look less robotic."},
+    tools:[["Cobalt Strike","commercial C2, heavily abused"],["Sliver","open-source C2"],["Mythic","open-source modular C2"],["Beaconing + jitter","randomized check-ins that mimic normal traffic"]],
+    defend:"Learn default beacon signatures, inspect TLS, and hunt regular-ish callbacks to rare destinations despite the jitter."},
+  exfil:{
+    intro:"Exfiltration moves stolen data out past egress controls — often low-and-slow, through channels that are rarely blocked.",
+    teach:"Getting data out is the point of many intrusions. Channels include HTTPS to cloud storage and <b>DNS tunneling</b> (smuggling data inside DNS queries). Normal DNS is short; oversized queries are a tell. 'Low and slow' dodges volume alarms by trickling data. Defenders baseline DNS size/volume and default-deny outbound where servers have no need to talk out.",
+    example:[
+      {n:"SCENE",t:"DNS queries: api.example.com (18 bytes) vs aG93bXVjaGRhdGE.tunnel.evil.com (92 bytes)."},
+      {n:"STEP 1",t:"Filter queries with bytes > 50 — training threshold for 'weirdly large.'"},
+      {n:"CODE IDEA",code:"return env.queries\n  .filter(q => q.bytes > 50)\n  .map(q => q.domain);",t:"Length outliers → investigate tunneling."},
+      {n:"DEFEND",t:"Baseline DNS, watch cumulative egress, lock down server outbound."}
+    ],
+    practice:{kind:"blank",prompt:"Smuggling data inside DNS queries is called DNS ________.",answer:"tunneling",alts:["tunnel","tunnelling"],placeholder:"tunneling…",hint:"A tunnel through DNS.",explain:"DNS tunneling encodes data in lookups — firewalls often allow DNS, so size/volume baselines matter."},
+    tools:[["DNS tunneling","smuggle data inside DNS queries"],["HTTPS/cloud channels","ride trusted infrastructure"],["Low-and-slow","trickle data to dodge volume alarms"],["DLP/egress (defensive)","inspect & limit outbound data"]],
+    defend:"Baseline per-host DNS volume, watch cumulative transfer totals over time, and default-deny outbound for servers with no reason to talk out."},
+  impact:{
+    intro:"Impact is the end goal — ransomware encryption, wipers, or disruption. Defenders study it to prioritize protection and rehearse response.",
+    teach:"Impact is what hurts the business: encrypt for ransom, wipe for destruction, or knock services offline. <b>Double extortion</b> steals data first, then threatens to leak it. The #1 mitigation is backups you can actually restore: the <b>3-2-1</b> rule (3 copies, 2 media types, 1 offsite/offline), tested regularly. Online-only backups can be encrypted too.",
+    example:[
+      {n:"SCENE",t:"Audit backup sets: is each offline? Tested in the last 30 days?"},
+      {n:"STEP 1",t:"Flag sets that are NOT offline OR last tested > 30 days ago."},
+      {n:"CODE IDEA",code:"return env.backups\n  .filter(b => !b.offline || b.testedDaysAgo > 30)\n  .map(b => b.set);",t:"Either failure means 'not ransomware-ready.'"},
+      {n:"DEFEND",t:"Immutable/offline backups + restore drills + tabletop exercises. Stop exfil earlier to blunt double extortion."}
+    ],
+    practice:{kind:"blank",prompt:"The backup rule '3 copies, 2 media types, 1 offsite/offline' is called the ________ rule.",answer:"3-2-1",alts:["321","3 2 1","three-two-one"],placeholder:"3-2-1…",hint:"Three numbers with dashes.",explain:"3-2-1 (with an offline/immutable copy) is the backbone of surviving ransomware — if you test restores."},
+    tools:[["Ransomware","encrypt data for extortion"],["Wipers","destroy data outright"],["Double extortion","steal first, then threaten to leak"],["Backups 3-2-1 (defensive)","the top ransomware mitigation"]],
+    defend:"Keep tested, offline/immutable backups and actually test restores. Preventing exfiltration earlier blunts double-extortion leverage. Run ransomware tabletop exercises."}
+};
+
+const SHOP = [
+  {id:"wordlist", nm:"Custom Wordlist", ic:"📖", cost:120, desc:"A curated wordlist. +1 hint token per contract (reveal one wrong answer)."},
+  {id:"coffee",   nm:"Infinite Cold Brew", ic:"☕", cost:200, desc:"+15% XP from every skill-check. Caffeine is a force multiplier."},
+  {id:"vpn",      nm:"Burner VPN Chain", ic:"🛡️", cost:260, desc:"Stay quiet. +20% credit payout on every contract."},
+  {id:"debugger", nm:"Reverse Debugger", ic:"🐞", cost:340, desc:"One free retry per contract — a wrong answer no longer ends the job early."},
+  {id:"gpu",      nm:"Cracking Rig (8× GPU)", ic:"🖥️", cost:500, desc:"+25% XP and shrinks XP needed per level by 10%. Raw horsepower."},
+  {id:"intel",    nm:"Threat-Intel Feed", ic:"📰", cost:430, desc:"Debrief now shows a bonus real-world tip on every answer. Pure learning edge."},
+  {id:"mentor",   nm:"Retired Operator (mentor)", ic:"🎓", cost:800, desc:"+1 free retry AND +10% XP. A wise hand on your shoulder."},
+  {id:"crypto",   nm:"Crypto Mixer", ic:"🪙", cost:900, desc:"+35% credit payout. The money moves cleaner and faster."}
+];
+
+const REWARDS=[{xp:30,cred:50},{xp:60,cred:90},{xp:100,cred:150}];
+const CHALLENGES=[
+  {id:"ch_portsweep", phase:"recon", side:"attack", diff:1, kind:"list", simLabel:"hosts with SSH",
+   title:"Port Sweep", hint:"array .includes(22)",
+   brief:"You've scanned a subnet. Each host lists its open ports. <b>Return an array of the IPs that have SSH (port 22) open</b> — those are your way in.",
+   env:{hosts:[{ip:"10.0.0.5",ports:[80,443]},{ip:"10.0.0.8",ports:[22,80]},{ip:"10.0.0.12",ports:[3389]},{ip:"10.0.0.21",ports:[22,443,8080]},{ip:"10.0.0.30",ports:[25]}]},
+   expected:(e)=>e.hosts.filter(h=>h.ports.indexOf(22)>-1).map(h=>h.ip),
+   starter:"function solve(env){\n  // return IPs that have port 22 (SSH) open\n  var hits = [];\n  for (var h of env.hosts){\n    // if this host has port 22, push h.ip into hits\n  }\n  return hits;\n}",
+   solutionCode:"function solve(env){\n  return env.hosts\n    .filter(h => h.ports.includes(22))\n    .map(h => h.ip);\n}",
+   explain:"You filtered the scan to hosts exposing SSH and returned their IPs — the triage step that decides where you knock first. Defenders see this exact pattern as a port sweep in connection logs."},
+
+  {id:"ch_weaksvc", phase:"privesc", side:"attack", diff:2, kind:"list", simLabel:"exploitable services",
+   title:"Weak Service Hunt", hint:"writable AND runsAs === 'SYSTEM'",
+   brief:"You're a low-priv user. A service whose binary you can <b>write</b> and that runs as <b>SYSTEM</b> = instant escalation. <b>Return the names of services that are both writable and run as SYSTEM.</b>",
+   env:{services:[{name:"Spooler",writable:false,runsAs:"SYSTEM"},{name:"UpdaterSvc",writable:true,runsAs:"SYSTEM"},{name:"MapCache",writable:true,runsAs:"user"},{name:"BackupAgent",writable:true,runsAs:"SYSTEM"}]},
+   expected:(e)=>e.services.filter(s=>s.writable&&s.runsAs==="SYSTEM").map(s=>s.name),
+   starter:"function solve(env){\n  // return names of services that are writable AND run as SYSTEM\n  return env.services\n    .filter(function(s){ return /* your condition */ false; })\n    .map(function(s){ return s.name; });\n}",
+   solutionCode:"function solve(env){\n  return env.services\n    .filter(s => s.writable && s.runsAs === 'SYSTEM')\n    .map(s => s.name);\n}",
+   explain:"Both conditions must hold: a writable binary lets you plant code, and SYSTEM means it runs with full privilege. This is why auditing service permissions (and unquoted paths) is such cheap, high-impact hardening."},
+
+  {id:"ch_decode", phase:"evasion", side:"attack", diff:1, kind:"string", simLabel:"decoded output",
+   title:"Decode the Payload", hint:"atob(...) decodes base64",
+   brief:"An encoded command was pulled off the wire. <b>Decode the base64 blob and return the plaintext command string</b> so the team can see what it actually does.",
+   env:{blob:"cG93ZXJzaGVsbCAtbm9wIC1lbmMgPHN0YWdlcj4="},
+   expected:(e)=>atob(e.blob),
+   starter:"function solve(env){\n  // env.blob is base64. decode it and return the text.\n  // hint: atob(env.blob)\n  return '';\n}",
+   solutionCode:"function solve(env){\n  return atob(env.blob);\n}",
+   explain:"Attackers base64-encode commands to slip past shallow inspection; analysts decode them to recover intent. atob() is the browser's built-in base64 decoder."},
+
+  {id:"ch_admins", phase:"discovery", side:"attack", diff:1, kind:"list", simLabel:"domain admins",
+   title:"Who's Admin", hint:"groups.includes('Domain Admins')",
+   brief:"You enumerated the directory. <b>Return the usernames that belong to the 'Domain Admins' group</b> — those are the accounts worth stealing.",
+   env:{users:[{name:"svc_sql",groups:["Service Accounts"]},{name:"jdoe",groups:["Users","Domain Admins"]},{name:"admin01",groups:["Domain Admins"]},{name:"guest",groups:["Guests"]}]},
+   expected:(e)=>e.users.filter(u=>u.groups.indexOf("Domain Admins")>-1).map(u=>u.name),
+   starter:"function solve(env){\n  // return names of users in the 'Domain Admins' group\n  return env.users\n    .filter(function(u){ return false; })\n    .map(function(u){ return u.name; });\n}",
+   solutionCode:"function solve(env){\n  return env.users\n    .filter(u => u.groups.includes('Domain Admins'))\n    .map(u => u.name);\n}",
+   explain:"Finding the privileged accounts is the whole point of internal discovery — it's what tools like BloodHound graph for you. Defenders should minimize Domain Admins and watch for this enumeration."},
+
+  {id:"ch_stuffer", phase:"creds", side:"defend", diff:2, kind:"list", simLabel:"attacker IPs",
+   title:"Catch the Stuffer", hint:"count failed logins per IP, flag >= 5",
+   brief:"DEFENSE: here's the auth log. A credential-stuffing bot hammers many accounts from one IP. <b>Return the IPs with 5 or more FAILED logins</b> (ok === false).",
+   env:{logins:[
+     {ip:"203.0.113.9",user:"alice",ok:false},{ip:"203.0.113.9",user:"bob",ok:false},{ip:"203.0.113.9",user:"carol",ok:false},
+     {ip:"203.0.113.9",user:"dave",ok:false},{ip:"203.0.113.9",user:"erin",ok:false},{ip:"203.0.113.9",user:"frank",ok:false},
+     {ip:"198.51.100.2",user:"alice",ok:false},{ip:"198.51.100.2",user:"alice",ok:false},
+     {ip:"10.0.0.50",user:"alice",ok:true}]},
+   expected:(e)=>{var m={};e.logins.forEach(function(l){if(!l.ok)m[l.ip]=(m[l.ip]||0)+1;});return Object.keys(m).filter(function(ip){return m[ip]>=5;});},
+   starter:"function solve(env){\n  // tally failed logins per IP, return IPs with >= 5 fails\n  var counts = {};\n  env.logins.forEach(function(l){\n    // if login failed, increment counts[l.ip]\n  });\n  // return Object.keys(counts) filtered by count >= 5\n  return [];\n}",
+   solutionCode:"function solve(env){\n  var counts = {};\n  env.logins.forEach(l => { if (!l.ok) counts[l.ip] = (counts[l.ip]||0) + 1; });\n  return Object.keys(counts).filter(ip => counts[ip] >= 5);\n}",
+   explain:"Spray/stuffing shows up as many failures from one source against different users. A simple per-IP failure count with a threshold is the core of a real detection — tune the threshold to cut false positives."},
+
+  {id:"ch_dns", phase:"exfil", side:"defend", diff:2, kind:"list", simLabel:"tunneling domains",
+   title:"DNS Tunnel Alarm", hint:"filter where bytes > 50",
+   brief:"DEFENSE: data can be smuggled inside oversized DNS queries. <b>Return the domains whose query is larger than 50 bytes</b> — abnormally long lookups are a tunneling tell.",
+   env:{queries:[{domain:"api.example.com",bytes:18},{domain:"aG93bXVjaGRhdGE.tunnel.evil.com",bytes:92},{domain:"cdn.site.net",bytes:22},{domain:"c2VjcmV0cw.big.exfil.io",bytes:140}]},
+   expected:(e)=>e.queries.filter(q=>q.bytes>50).map(q=>q.domain),
+   starter:"function solve(env){\n  // return domains with query size over 50 bytes\n  return env.queries\n    .filter(function(q){ return false; })\n    .map(function(q){ return q.domain; });\n}",
+   solutionCode:"function solve(env){\n  return env.queries\n    .filter(q => q.bytes > 50)\n    .map(q => q.domain);\n}",
+   explain:"Normal DNS lookups are short. Encoding data into subdomains balloons the query size, so baselining length/volume per host and alerting on outliers catches tunneling that firewalls wave through."},
+
+  {id:"ch_beacon", phase:"c2", side:"defend", diff:3, kind:"number", simLabel:"callback timeline",
+   title:"Beacon Hunter", hint:"compare the gaps between pings; equal gaps = beacon",
+   brief:"DEFENSE: an implant 'beacons' home on a fixed interval. <b>env.pings</b> is the list of callback times (seconds). <b>Return the steady interval in seconds if the gaps are all equal (±1), otherwise return 0.</b>",
+   env:{pings:[10,70,130,190,250]},
+   expected:(e)=>{var p=e.pings;if(p.length<3)return 0;var d=[];for(var i=1;i<p.length;i++)d.push(p[i]-p[i-1]);var f=d[0];var steady=d.every(function(x){return Math.abs(x-f)<=1;});return steady?Math.round(d.reduce(function(a,b){return a+b;},0)/d.length):0;},
+   starter:"function solve(env){\n  // compute the gap between each consecutive ping.\n  // if every gap is (about) equal, return that interval; else return 0.\n  var p = env.pings;\n  var gaps = [];\n  for (var i = 1; i < p.length; i++){\n    gaps.push(p[i] - p[i-1]);\n  }\n  // check gaps are all equal, then return the interval\n  return 0;\n}",
+   solutionCode:"function solve(env){\n  var p = env.pings, gaps = [];\n  for (var i = 1; i < p.length; i++) gaps.push(p[i] - p[i-1]);\n  var first = gaps[0];\n  var steady = gaps.every(g => Math.abs(g - first) <= 1);\n  return steady ? first : 0;\n}",
+   explain:"Human traffic is irregular; a beacon checks in like clockwork. Measuring the gaps between callbacks and flagging suspiciously regular ones (even with jitter) is exactly how analysts hunt C2."},
+
+  {id:"ch_honey", phase:"collection", side:"defend", diff:2, kind:"list", simLabel:"intruders",
+   title:"Honeytoken Tripwire", hint:"return users whose file is in env.honey",
+   brief:"DEFENSE: you planted fake 'juicy' files no real user should ever open. <b>env.honey</b> lists them. <b>Return the unique usernames who accessed any honey file</b> — those are your intruders.",
+   env:{honey:["/finance/payroll_MASTER.xlsx","/it/domain_admin_creds.txt"],
+     hits:[{user:"mwong",file:"/shared/report.docx"},{user:"intruder",file:"/it/domain_admin_creds.txt"},{user:"intruder",file:"/finance/payroll_MASTER.xlsx"},{user:"alice",file:"/hr/notes.txt"}]},
+   expected:(e)=>{var s={};e.hits.forEach(function(h){if(e.honey.indexOf(h.file)>-1)s[h.user]=1;});return Object.keys(s);},
+   starter:"function solve(env){\n  // return unique users who touched any file listed in env.honey\n  var caught = {};\n  env.hits.forEach(function(h){\n    // if env.honey includes h.file, mark caught[h.user]\n  });\n  return Object.keys(caught);\n}",
+   solutionCode:"function solve(env){\n  var caught = {};\n  env.hits.forEach(h => { if (env.honey.includes(h.file)) caught[h.user] = 1; });\n  return Object.keys(caught);\n}",
+   explain:"Honeytokens are tripwires: legitimate users never touch them, so any access is a high-confidence intrusion signal. Scatter them through shares and AD and alert the instant one is read."}
+];
+
+/* ===== EXPANSION: full arsenals, more questions, more code challenges (grounded in RedTeam-Tools categories) ===== */
+const ARSENAL={
+  recon:["Nmap","Masscan","theHarvester","Amass","Sublist3r","Subfinder","Shodan","Censys","SpiderFoot","Recon-ng","Maltego","FOCA","Gobuster","Aquatone","dnsrecon","crt.sh"],
+  resource:["Gophish","Evilginx2","King Phisher","SET (Social-Engineer Toolkit)","Covenant","Mythic","Chameleon","o365-attack-toolkit","Nginx redirectors","Malleable C2 profiles","Domain fronting"],
+  access:["Gophish","Evilginx2","SET","Metasploit","msfvenom","BeEF","macro_pack","Rubber Ducky / BadUSB","Responder","The Browser Exploitation Framework"],
+  exec:["PowerShell","PowerSploit","Nishang","Donut","Invoke-Obfuscation","Cobalt Strike beacon","mshta","regsvr32","msbuild","rundll32 (LOLBin)"],
+  persist:["SharPersist","Autoruns (Sysinternals)","schtasks","Empire","PoshC2","Impacket","WMI event subscriptions","Scheduled Tasks","Run keys","Services"],
+  privesc:["WinPEAS","LinPEAS","PowerUp","BeRoot","GTFOBins","LOLBAS","Watson","Seatbelt","Sherlock","pspy","linux-exploit-suggester"],
+  evasion:["Invoke-Obfuscation","Veil","Shellter","Donut","ScareCrow","Freeze","SharpBlock","BYOVD","AMSI bypass","Sysmon (defensive)"],
+  creds:["Mimikatz","Rubeus","LaZagne","Impacket secretsdump","Responder","Hashcat","John the Ripper","Kerbrute","CrackMapExec","SharpHound"],
+  discovery:["BloodHound","SharpHound","PowerView","ADRecon","PingCastle","enum4linux","SharpView","ldapdomaindump","Snaffler"],
+  lateral:["CrackMapExec / NetExec","Impacket (psexec/wmiexec/smbexec)","Evil-WinRM","PsExec","Rubeus","SharpRDP","PowerView","LAPS (defensive)"],
+  collection:["PowerSploit Get-Keystrokes","Snaffler","LaZagne","SharpChrome","screenshot modules","7zip / rar staging","honeytokens (defensive)"],
+  c2:["Cobalt Strike","Sliver","Mythic","Covenant","PoshC2","Havoc","Merlin","Empire","Malleable C2 profiles","redirectors"],
+  exfil:["DNSExfiltrator","dnscat2","iodine","Rclone","Cloakify","PyExfil","Egress-Assess","DLP (defensive)"],
+  impact:["Caldera","Atomic Red Team","ransomware simulators","wiper emulation","Velociraptor (defensive)","3-2-1 backups (defensive)"]
+};
+const MOREQ={
+  recon:[
+    {q:"Which tool maps relationships between people, domains and infrastructure as a visual OSINT graph?",o:["Maltego","Excel","Zoom","Paint"],a:0,e:"<span class='tool'>Maltego</span> links entities (emails, domains, people, netblocks) into a graph so you can see connections at a glance. <span class='blue'>Blue team:</span> reduce how much of your org's structure is publicly linkable."},
+    {q:"Masscan is chosen over Nmap when you need to…",o:["Scan huge IP ranges extremely fast","Edit documents","Crack hashes","Send email"],a:0,e:"<span class='tool'>Masscan</span> is an asynchronous scanner that can sweep enormous address space quickly; Nmap goes deeper per host. <span class='blue'>Blue team:</span> alert on high-rate SYN scans at the perimeter."}],
+  resource:[
+    {q:"A 'Malleable C2 profile' lets an operator…",o:["Shape C2 traffic to mimic legitimate services","Cook food","Encrypt disks","Defragment drives"],a:0,e:"<span class='tool'>Malleable C2</span> profiles (Cobalt Strike) disguise beacon traffic as normal web requests. <span class='blue'>Blue team:</span> behavioral network analysis beats static signatures here."},
+    {q:"Evilginx2 is dangerous resource/access tooling because it…",o:["Is a reverse-proxy phishing framework that steals session tokens","Is a firewall","Is a password manager","Is a backup tool"],a:0,e:"<span class='tool'>Evilginx2</span> relays the real login and captures the authenticated session cookie, bypassing many MFA setups. <span class='blue'>Blue team:</span> FIDO2/passkeys defeat it."}],
+  access:[
+    {q:"The Social-Engineer Toolkit (SET) is used to…",o:["Automate social-engineering attacks like credential-harvesting pages","Defragment disks","Compile kernels","Mine crypto"],a:0,e:"<span class='tool'>SET</span> rapidly builds phishing pages, malicious payloads and pretext campaigns. <span class='blue'>Blue team:</span> user training + email filtering + MFA."},
+    {q:"A Rubber Ducky / BadUSB attacks initial access by…",o:["Emulating a keyboard to inject keystrokes when plugged in","Charging phones","Storing backups","Scanning WiFi"],a:0,e:"A <span class='tool'>BadUSB</span> device pretends to be a keyboard and types commands in milliseconds. <span class='blue'>Blue team:</span> device control / USB allow-listing and locked screens."}],
+  exec:[
+    {q:"Donut is a tool that…",o:["Generates position-independent shellcode to load .NET assemblies in memory","Bakes pastries","Scans ports","Manages passwords"],a:0,e:"<span class='tool'>Donut</span> turns executables/assemblies into in-memory shellcode for fileless execution. <span class='blue'>Blue team:</span> memory scanning + behavioral EDR."},
+    {q:"regsvr32 and mshta are abused as LOLBins because they…",o:["Are signed Windows binaries that can execute remote scripts","Are antivirus tools","Are Linux-only","Cannot run code"],a:0,e:"These signed, trusted binaries can pull and run remote code, dodging allow-lists. <span class='blue'>Blue team:</span> LOLBAS-aware detections and script-block logging."}],
+  persist:[
+    {q:"A WMI event subscription provides persistence by…",o:["Triggering payload execution on a system event","Printing documents","Encrypting files","Scanning ports"],a:0,e:"WMI subscriptions fire code on events (logon, time) with no file on disk. <span class='blue'>Blue team:</span> monitor WMI subscription creation (a classic hunting query)."},
+    {q:"SharPersist is a toolkit for…",o:["Deploying and managing Windows persistence mechanisms","Sharing files","Persisting databases","Compressing data"],a:0,e:"<span class='tool'>SharPersist</span> standardizes planting/removing persistence (tasks, services, registry). <span class='blue'>Blue team:</span> baseline autoruns and diff for new entries."}],
+  privesc:[
+    {q:"GTFOBins and LOLBAS are reference projects cataloging…",o:["Legitimate binaries that can be abused for privesc/bypass","Malware signatures","Stock prices","DNS records"],a:0,e:"<span class='tool'>GTFOBins</span> (Unix) and <span class='tool'>LOLBAS</span> (Windows) list trusted binaries with abusable functions. <span class='blue'>Blue team:</span> application allow-listing and monitoring these binaries' odd usage."},
+    {q:"Seatbelt is used to…",o:["Enumerate a Windows host for security-relevant misconfigurations","Fasten seats","Back up data","Crack hashes"],a:0,e:"<span class='tool'>Seatbelt</span> gathers host 'safety checks' (tokens, creds, configs) attackers mine for escalation. <span class='blue'>Blue team:</span> run it yourself to find the same gaps first."}],
+  evasion:[
+    {q:"'BYOVD' (Bring Your Own Vulnerable Driver) evasion works by…",o:["Loading a signed but vulnerable driver to disable security tooling","Bringing snacks","Encrypting disks","Scanning ports"],a:0,e:"A legitimately-signed vulnerable driver is loaded, then abused to kill EDR from the kernel. <span class='blue'>Blue team:</span> Microsoft's vulnerable-driver blocklist + HVCI."},
+    {q:"From a defender's view, Sysmon helps by…",o:["Logging detailed process/network/registry activity for detection","Being attacker malware","Speeding up boot","Blocking USB"],a:0,e:"<span class='tool'>Sysmon</span> enriches Windows telemetry (process creation, hashes, network) that detections rely on. <span class='blue'>Blue team:</span> pair with a good config (e.g. SwiftOnSecurity) and ship to a SIEM."}],
+  creds:[
+    {q:"Kerberoasting extracts…",o:["Service-account ticket hashes to crack offline","Printer queues","Browser cookies","DNS records"],a:0,e:"Requesting SPN service tickets (via <span class='tool'>Rubeus</span>/Impacket) yields hashes crackable offline. <span class='blue'>Blue team:</span> long, managed service-account passwords (gMSA) make cracking infeasible."},
+    {q:"LaZagne is used to…",o:["Recover passwords stored locally by many applications","Scan ports","Forge tickets","Edit video"],a:0,e:"<span class='tool'>LaZagne</span> dumps saved creds from browsers, mail clients, and system stores. <span class='blue'>Blue team:</span> discourage password saving in weak stores; use managed secrets."}],
+  discovery:[
+    {q:"PowerView is a PowerShell tool for…",o:["Active Directory enumeration (users, groups, ACLs, shares)","Viewing images","Power management","Port scanning"],a:0,e:"<span class='tool'>PowerView</span> queries AD for the relationships attackers exploit. <span class='blue'>Blue team:</span> watch for heavy LDAP enumeration from non-admin hosts."},
+    {q:"PingCastle is primarily used to…",o:["Assess Active Directory security posture","Ping game servers","Play a castle game","Measure latency"],a:0,e:"<span class='tool'>PingCastle</span> scores AD risk and maps weaknesses — used by both sides. <span class='blue'>Blue team:</span> run it regularly and fix the top findings."}],
+  lateral:[
+    {q:"Impacket's wmiexec / psexec provide…",o:["Remote command execution over SMB/WMI for lateral movement","Image editing","Packet capture only","Disk cleanup"],a:0,e:"<span class='tool'>Impacket</span> scripts run commands on remote hosts with creds/hashes. <span class='blue'>Blue team:</span> alert on remote service creation and admin-share access patterns."},
+    {q:"Evil-WinRM is a tool to…",o:["Get an interactive shell over WinRM using creds/hashes","Edit the registry UI","Win raffles","Manage RAM"],a:0,e:"<span class='tool'>Evil-WinRM</span> gives a feature-rich remote shell via WinRM. <span class='blue'>Blue team:</span> restrict WinRM, monitor 5985/5986, and segment management access."}],
+  collection:[
+    {q:"Snaffler is used to…",o:["Hunt file shares for secrets like passwords and keys automatically","Sniff glue","Compress archives","Scan ports"],a:0,e:"<span class='tool'>Snaffler</span> crawls shares surfacing credentials, keys and juicy files fast. <span class='blue'>Blue team:</span> scan your own shares for secrets and tighten share permissions."},
+    {q:"SharpChrome and similar modules collect…",o:["Saved browser passwords and cookies","GPU temperatures","Chrome bumpers","DNS records"],a:0,e:"These dump browser-stored creds and session cookies for reuse. <span class='blue'>Blue team:</span> session-cookie theft bypasses passwords — shorten lifetimes and bind sessions."}],
+  c2:[
+    {q:"Havoc, Sliver and Merlin are examples of…",o:["Modern open-source C2 frameworks","Antivirus engines","Backup tools","Password managers"],a:0,e:"Open-source C2 lowers the barrier to capable tradecraft. <span class='blue'>Blue team:</span> learn their default profiles — many detections key off them."},
+    {q:"Domain fronting routes C2 through a CDN so that…",o:["Traffic appears destined for a trusted domain","It loads faster","It is encrypted twice","It is legal everywhere"],a:0,e:"Fronting hides the real destination behind a trusted CDN host. <span class='blue'>Blue team:</span> TLS inspection and anomalous-SNI analysis help, though it's a hard problem."}],
+  exfil:[
+    {q:"dnscat2 and iodine are tools for…",o:["Tunneling data and commands over DNS","Defragmenting disks","Cracking hashes","Scanning ports"],a:0,e:"They smuggle traffic through DNS, which is rarely blocked. <span class='blue'>Blue team:</span> baseline DNS volume/length per host and alert on outliers."},
+    {q:"Rclone is abused in exfiltration to…",o:["Sync or copy large data to cloud storage quickly","Clone phones","Remove malware","Edit video"],a:0,e:"<span class='tool'>Rclone</span> moves bulk data to cloud providers fast — a common ransomware-crew exfil tool. <span class='blue'>Blue team:</span> alert on rclone execution and large outbound cloud uploads."}],
+  impact:[
+    {q:"Atomic Red Team is used by defenders to…",o:["Run small tests that emulate ATT&CK techniques to validate detections","Launch real attacks","Encrypt backups","Mine crypto"],a:0,e:"<span class='tool'>Atomic Red Team</span> fires safe, atomic technique tests so you can confirm your alerts actually fire. <span class='blue'>Blue team:</span> test detections continuously, not once."},
+    {q:"The '3-2-1' backup rule means…",o:["3 copies, 2 media types, 1 offsite/offline","3 admins, 2 servers, 1 cloud","3 passwords rotated","3 scans a day"],a:0,e:"3-2-1 (with one copy offline/immutable) is the backbone of ransomware recovery. <span class='blue'>Blue team:</span> and actually test restores — an untested backup is a hope, not a plan."}]
+};
+const MORECHALLENGES=[
+  {id:"ch_typosquat", phase:"resource", side:"attack", diff:2, kind:"list", simLabel:"freshly-registered lookalikes",
+   title:"Typosquat Radar", hint:"filter ageDays < 30",
+   brief:"You're standing up (or hunting) phishing infrastructure. Freshly-registered look-alike domains are the tell. <b>Return the names of domains registered less than 30 days ago.</b>",
+   env:{domains:[{name:"paypa1-secure.com",ageDays:3},{name:"paypal.com",ageDays:4200},{name:"paypal-login.net",ageDays:12},{name:"mypaypalhelp.org",ageDays:400}]},
+   expected:(e)=>e.domains.filter(d=>d.ageDays<30).map(d=>d.name),
+   starter:"function solve(env){\n  // return names of domains younger than 30 days\n  return env.domains\n    .filter(function(d){ return false; })\n    .map(function(d){ return d.name; });\n}",
+   solutionCode:"function solve(env){\n  return env.domains\n    .filter(d => d.ageDays < 30)\n    .map(d => d.name);\n}",
+   explain:"Brand-new domains impersonating a brand are the signature of an active phishing setup. Defenders monitor certificate transparency + domain registrations to catch them before the emails land."},
+  {id:"ch_phish", phase:"access", side:"defend", diff:2, kind:"list", simLabel:"spoofed emails",
+   title:"Catch the Phish", hint:"flag where fromDomain !== linkDomain",
+   brief:"DEFENSE: a classic phish shows a trusted sender but links somewhere else. <b>Return the ids of emails whose link domain doesn't match the sender domain.</b>",
+   env:{emails:[{id:"m1",fromDomain:"paypal.com",linkDomain:"paypal.com"},{id:"m2",fromDomain:"paypal.com",linkDomain:"paypa1-secure.com"},{id:"m3",fromDomain:"it-helpdesk.com",linkDomain:"login-reset.ru"}]},
+   expected:(e)=>e.emails.filter(m=>m.fromDomain!==m.linkDomain).map(m=>m.id),
+   starter:"function solve(env){\n  // return ids where the link domain differs from the sender domain\n  return env.emails\n    .filter(function(m){ return false; })\n    .map(function(m){ return m.id; });\n}",
+   solutionCode:"function solve(env){\n  return env.emails\n    .filter(m => m.fromDomain !== m.linkDomain)\n    .map(m => m.id);\n}",
+   explain:"A mismatch between who an email claims to be from and where its links go is a strong phishing signal — the core of many mail-security rules."},
+  {id:"ch_lolbin", phase:"exec", side:"defend", diff:3, kind:"list", simLabel:"suspicious executions",
+   title:"Spot the LOLBin", hint:"lolbin proc spawned by an office app",
+   brief:"DEFENSE: an Office app spawning a script host is a red flag. <b>env.office</b> and <b>env.lolbins</b> list the names. <b>Return the ids of events where a LOLBin was spawned by an office app.</b>",
+   env:{office:["winword.exe","excel.exe","outlook.exe"],lolbins:["powershell.exe","wscript.exe","cmd.exe","mshta.exe"],
+     events:[{id:"e1",proc:"powershell.exe",parent:"winword.exe"},{id:"e2",proc:"chrome.exe",parent:"explorer.exe"},{id:"e3",proc:"mshta.exe",parent:"outlook.exe"},{id:"e4",proc:"cmd.exe",parent:"cmd.exe"}]},
+   expected:(e)=>e.events.filter(x=>e.lolbins.indexOf(x.proc)>-1&&e.office.indexOf(x.parent)>-1).map(x=>x.id),
+   starter:"function solve(env){\n  // return ids where proc is a LOLBin AND parent is an office app\n  return env.events\n    .filter(function(x){ return false; })\n    .map(function(x){ return x.id; });\n}",
+   solutionCode:"function solve(env){\n  return env.events\n    .filter(x => env.lolbins.includes(x.proc) && env.office.includes(x.parent))\n    .map(x => x.id);\n}",
+   explain:"Word or Outlook launching PowerShell/mshta is textbook macro-to-execution behavior. This parent-child rule is one of the highest-value EDR detections."},
+  {id:"ch_autorun", phase:"persist", side:"defend", diff:2, kind:"list", simLabel:"unsigned autoruns",
+   title:"Autorun Audit", hint:"return names where signed is false",
+   brief:"DEFENSE: persistence often hides in auto-start entries. <b>Return the names of autorun entries that are NOT digitally signed.</b>",
+   env:{autoruns:[{name:"Updater",signed:true},{name:"deff_svc",signed:false},{name:"OneDrive",signed:true},{name:"wsc_helper",signed:false}]},
+   expected:(e)=>e.autoruns.filter(a=>!a.signed).map(a=>a.name),
+   starter:"function solve(env){\n  // return names of unsigned autorun entries\n  return env.autoruns\n    .filter(function(a){ return false; })\n    .map(function(a){ return a.name; });\n}",
+   solutionCode:"function solve(env){\n  return env.autoruns\n    .filter(a => !a.signed)\n    .map(a => a.name);\n}",
+   explain:"Legit auto-start software is almost always signed; unsigned entries in Run keys/tasks/services are prime persistence hunting ground (think Sysinternals Autoruns)."},
+  {id:"ch_spread", phase:"lateral", side:"defend", diff:3, kind:"list", simLabel:"spreading accounts",
+   title:"One-to-Many Alarm", hint:"count DISTINCT hosts per user, flag >= 4",
+   brief:"DEFENSE: an account hitting many machines fast is lateral movement. <b>Return the usernames that authenticated to 4 or more DISTINCT hosts.</b>",
+   env:{auths:[{user:"svc_adm",host:"h1"},{user:"svc_adm",host:"h2"},{user:"svc_adm",host:"h3"},{user:"svc_adm",host:"h4"},{user:"jdoe",host:"h1"},{user:"jdoe",host:"h1"},{user:"jdoe",host:"h2"},{user:"admin",host:"h5"}]},
+   expected:(e)=>{var m={};e.auths.forEach(function(a){(m[a.user]=m[a.user]||{})[a.host]=1;});return Object.keys(m).filter(function(u){return Object.keys(m[u]).length>=4;});},
+   starter:"function solve(env){\n  // count DISTINCT hosts per user, return users with >= 4\n  var seen = {}; // seen[user] = set of hosts\n  env.auths.forEach(function(a){\n    // record that a.user touched a.host\n  });\n  return [];\n}",
+   solutionCode:"function solve(env){\n  var seen = {};\n  env.auths.forEach(a => { (seen[a.user] = seen[a.user] || {})[a.host] = 1; });\n  return Object.keys(seen).filter(u => Object.keys(seen[u]).length >= 4);\n}",
+   explain:"Normal users touch a couple of machines; one account authenticating to many hosts in a short window is a lateral-movement fingerprint. Counting distinct destinations per account catches it."},
+  {id:"ch_backup", phase:"impact", side:"defend", diff:2, kind:"list", simLabel:"at-risk backup sets",
+   title:"Backup Readiness", hint:"not ready = !offline OR testedDaysAgo > 30",
+   brief:"DEFENSE: only offline, recently-tested backups survive ransomware. <b>Return the names of backup sets that are NOT ready: either not offline, OR last tested more than 30 days ago.</b>",
+   env:{backups:[{set:"finance",offline:true,testedDaysAgo:10},{set:"email",offline:false,testedDaysAgo:5},{set:"fileserver",offline:true,testedDaysAgo:200},{set:"db",offline:true,testedDaysAgo:7}]},
+   expected:(e)=>e.backups.filter(b=>!b.offline||b.testedDaysAgo>30).map(b=>b.set),
+   starter:"function solve(env){\n  // return sets that are not offline, OR tested more than 30 days ago\n  return env.backups\n    .filter(function(b){ return false; })\n    .map(function(b){ return b.set; });\n}",
+   solutionCode:"function solve(env){\n  return env.backups\n    .filter(b => !b.offline || b.testedDaysAgo > 30)\n    .map(b => b.set);\n}",
+   explain:"An online backup can be encrypted alongside production; an untested one may not restore. Flagging both conditions is exactly how you audit ransomware readiness before you need it."}
+];
+(function mergeExpansion(){
+  for(var k in MOREQ){ var ph=PHASES.find(function(p){return p.id===k;}); if(ph) ph.q=ph.q.concat(MOREQ[k]); }
+  MORECHALLENGES.forEach(function(c){ CHALLENGES.push(c); });
+})();
+
+/* line-by-line "why are we using this?" walkthroughs, one per code challenge */
+const WALK={
+  ch_portsweep:[
+    ["function solve(env){","Defines your program. The game calls solve() and hands it env — the simulated data (here, the scanned hosts). Whatever you return becomes your answer."],
+    ["  return env.hosts","Start from the full list of scanned hosts. 'return' means this whole chained expression is the answer we hand back."],
+    ["    .filter(h => h.ports.includes(22))","Keep only hosts we care about. filter() tests each host h and keeps it only when the test is true — here, if its ports array contains 22 (SSH)."],
+    ["    .map(h => h.ip);","Transform what's left. We don't want whole host objects, just their addresses, so map() turns each kept host into its .ip string."],
+    ["}","Close the function."]],
+  ch_weaksvc:[
+    ["function solve(env){","env holds the list of services running on the box."],
+    ["  return env.services","Begin with every service, then narrow down. return hands the final list back as the answer."],
+    ["    .filter(s => s.writable && s.runsAs === 'SYSTEM')","Keep only services meeting BOTH conditions — we can write to it (plant code) AND it runs as SYSTEM (full privilege). && means both must be true."],
+    ["    .map(s => s.name);","We only need to report the names, so convert each kept service object into its .name."],
+    ["}","Close the function."]],
+  ch_decode:[
+    ["function solve(env){","env.blob is the base64 string pulled off the wire."],
+    ["  return atob(env.blob);","atob() is the browser's built-in base64 decoder. Pass it the encoded blob and it returns the readable plaintext command, which we return directly."],
+    ["}","Close the function."]],
+  ch_admins:[
+    ["function solve(env){","env.users is the list of accounts you enumerated."],
+    ["  return env.users","Start from all users."],
+    ["    .filter(u => u.groups.includes('Domain Admins'))","Keep only users whose groups array contains 'Domain Admins' — the privileged accounts worth stealing."],
+    ["    .map(u => u.name);","Report just the usernames, not the whole user object."],
+    ["}","Close the function."]],
+  ch_stuffer:[
+    ["function solve(env){","env.logins is the auth log."],
+    ["  var counts = {};","An empty tally object — a scoreboard where counts[ip] will hold how many times that IP failed."],
+    ["  env.logins.forEach(l => { if (!l.ok) counts[l.ip] = (counts[l.ip]||0) + 1; });","Walk every login. Only count failures (!l.ok). (counts[l.ip]||0) reads the current tally — 0 if this IP is new — and adds 1."],
+    ["  return Object.keys(counts).filter(ip => counts[ip] >= 5);","Object.keys gives every IP we tallied; keep only those with 5+ failures — the stuffing bots."],
+    ["}","Close the function."]],
+  ch_dns:[
+    ["function solve(env){","env.queries is the list of DNS lookups."],
+    ["  return env.queries","Start from all queries."],
+    ["    .filter(q => q.bytes > 50)","Keep only abnormally large lookups — oversized queries are the tell that data is hidden inside them."],
+    ["    .map(q => q.domain);","Report the offending domain names."],
+    ["}","Close the function."]],
+  ch_beacon:[
+    ["function solve(env){","env.pings is the list of callback times in seconds."],
+    ["  var p = env.pings, gaps = [];","Shorthand p for the pings, plus an empty gaps list to hold the time between each callback."],
+    ["  for (var i = 1; i < p.length; i++) gaps.push(p[i] - p[i-1]);","Walk the pings and record each gap (this time minus the previous). Starting at i=1 guarantees there's always a previous ping to subtract."],
+    ["  var first = gaps[0];","Take the first gap as our candidate interval to compare the rest against."],
+    ["  var steady = gaps.every(g => Math.abs(g - first) <= 1);","every() is true only if ALL gaps are within 1 second of the first — i.e. the beacon is regular, allowing a little jitter."],
+    ["  return steady ? first : 0;","If steady, return the interval; otherwise 0 (no beacon). The ? : is a compact if/else."],
+    ["}","Close the function."]],
+  ch_honey:[
+    ["function solve(env){","env.hits is file accesses; env.honey is the list of trap files."],
+    ["  var caught = {};","A set of offending users (an object used as a set, so each user is listed once)."],
+    ["  env.hits.forEach(h => { if (env.honey.includes(h.file)) caught[h.user] = 1; });","Walk each access. If the touched file is one of our honey files, mark that user as caught."],
+    ["  return Object.keys(caught);","Return the unique usernames we flagged."],
+    ["}","Close the function."]],
+  ch_typosquat:[
+    ["function solve(env){","env.domains lists candidate domains with their registration age."],
+    ["  return env.domains","Start from all domains."],
+    ["    .filter(d => d.ageDays < 30)","Keep only freshly-registered ones (under 30 days) — the signature of an active phishing setup."],
+    ["    .map(d => d.name);","Report the domain names."],
+    ["}","Close the function."]],
+  ch_phish:[
+    ["function solve(env){","env.emails is the batch to screen."],
+    ["  return env.emails","Start from all emails."],
+    ["    .filter(m => m.fromDomain !== m.linkDomain)","!== means 'not equal'. Keep emails where the sender's domain doesn't match where its link points — the classic spoof signal."],
+    ["    .map(m => m.id);","Report the ids of the suspicious emails."],
+    ["}","Close the function."]],
+  ch_lolbin:[
+    ["function solve(env){","env.events are process spawns; env.lolbins and env.office are the watch lists."],
+    ["  return env.events","Start from all process-spawn events."],
+    ["    .filter(x => env.lolbins.includes(x.proc) && env.office.includes(x.parent))","Keep events where the child process is a known LOLBin AND its parent is an Office app — the macro-to-execution pattern. && requires both."],
+    ["    .map(x => x.id);","Report the ids of the suspicious events."],
+    ["}","Close the function."]],
+  ch_autorun:[
+    ["function solve(env){","env.autoruns lists auto-start entries and whether each is signed."],
+    ["  return env.autoruns","Start from all autorun entries."],
+    ["    .filter(a => !a.signed)","The ! flips true/false — keep entries that are NOT signed, the suspicious ones to investigate."],
+    ["    .map(a => a.name);","Report their names."],
+    ["}","Close the function."]],
+  ch_spread:[
+    ["function solve(env){","env.auths is the list of authentications (which user hit which host)."],
+    ["  var seen = {};","Tracks, per user, the set of DISTINCT hosts they reached. seen[user] is itself an object used as a set."],
+    ["  env.auths.forEach(a => { (seen[a.user] = seen[a.user] || {})[a.host] = 1; });","For each auth, ensure this user has a set (create one if new), then mark the host in it. Using a set means hitting the same host twice still counts once."],
+    ["  return Object.keys(seen).filter(u => Object.keys(seen[u]).length >= 4);","For each user, count their distinct hosts (the number of keys in their set) and keep those with 4 or more — the spreaders."],
+    ["}","Close the function."]],
+  ch_backup:[
+    ["function solve(env){","env.backups lists each backup set with its status."],
+    ["  return env.backups","Start from all backup sets."],
+    ["    .filter(b => !b.offline || b.testedDaysAgo > 30)","|| means OR. Flag a set if it's NOT offline, OR hasn't been tested in over 30 days — either condition makes it unsafe against ransomware."],
+    ["    .map(b => b.set);","Report the names of the at-risk sets."],
+    ["}","Close the function."]]
+};
+
+/* per-challenge "machine" flavor for the live terminal simulation */
+const MACHINE={
+  ch_portsweep:{side:"attack", host:"10.0.0.0/24", prompt:"operator@c2:~#", cmd:"./sweep --ports 1-65535 10.0.0.0/24", unit:"host", ok:"OPEN 22/ssh  → foothold candidate", fp:"no SSH — knock wasted", miss:"MISSED — SSH host left unprobed"},
+  ch_weaksvc:{side:"attack", host:"WIN-SRV01", prompt:"user@WIN-SRV01:$", cmd:"winPEAS.exe servicesinfo", unit:"service", ok:"writable + SYSTEM  → privesc path", fp:"not exploitable — dead end", miss:"MISSED — exploitable service skipped"},
+  ch_admins:{side:"attack", host:"corp.local", prompt:"operator@c2:~#", cmd:"SharpHound.exe -c Group", unit:"account", ok:"DOMAIN ADMIN  → high-value target", fp:"unprivileged — ignore", miss:"MISSED — admin account overlooked"},
+  ch_typosquat:{side:"attack", host:"registrar-feed", prompt:"operator@c2:~#", cmd:"domainwatch --brand paypal", unit:"domain", ok:"fresh registration  → phishing-ready", fp:"legit/aged — skip", miss:"MISSED — lookalike slipped by"},
+  ch_decode:{side:"attack", host:"wire", prompt:"operator@c2:~#", cmd:"echo $BLOB | base64 -d", unit:"payload"},
+  ch_stuffer:{side:"defend", prompt:"soc@siem:~#", cmd:"hunt --rule credential-stuffing", unit:"IP", ok:"6+ failures  → lock + BLOCK", fp:"benign — false alarm", miss:"MISSED — attacker IP not flagged"},
+  ch_dns:{side:"defend", prompt:"soc@siem:~#", cmd:"hunt --rule dns-tunnel", unit:"domain", ok:"oversized query  → ALERT + sinkhole", fp:"normal lookup — false alarm", miss:"MISSED — tunnel slipped through"},
+  ch_beacon:{side:"defend", prompt:"soc@siem:~#", cmd:"beacon-hunter --analyze", unit:"beacon"},
+  ch_honey:{side:"defend", prompt:"soc@siem:~#", cmd:"honeytoken-watch --tail", unit:"user", ok:"touched TRAP file  → INTRUDER, isolate", fp:"no trap touched — false alarm", miss:"MISSED — intruder not caught"},
+  ch_phish:{side:"defend", prompt:"soc@mail:~#", cmd:"mailscan --spoof-check", unit:"email", ok:"domain mismatch  → QUARANTINE", fp:"legit mail — false positive", miss:"MISSED — phish delivered"},
+  ch_lolbin:{side:"defend", prompt:"soc@edr:~#", cmd:"edr --rule office-child-proc", unit:"event", ok:"LOLBin from Office  → KILLED", fp:"benign process — false positive", miss:"MISSED — execution allowed"},
+  ch_autorun:{side:"defend", prompt:"soc@host:~#", cmd:"autorunsc.exe -accepteula", unit:"entry", ok:"unsigned autostart  → FLAGGED", fp:"signed/legit — false positive", miss:"MISSED — persistence survived"},
+  ch_spread:{side:"defend", prompt:"soc@siem:~#", cmd:"hunt --rule lateral-movement", unit:"account", ok:"4+ hosts fast  → account ISOLATED", fp:"normal usage — false positive", miss:"MISSED — spreader not caught"},
+  ch_backup:{side:"defend", prompt:"audit@dr:~#", cmd:"backup-audit --ransomware-ready", unit:"set", ok:"NOT ready  → remediation ticket", fp:"already safe — no action", miss:"MISSED — at-risk set passed"}
+};
+
+const RANKS = [
+  {min:0,  t:"Script Kiddie"},
+  {min:3,  t:"Initiate"},
+  {min:7,  t:"Pentester"},
+  {min:12, t:"Operator"},
+  {min:18, t:"Red Teamer"},
+  {min:25, t:"Senior Operator"},
+  {min:34, t:"Red Team Lead"},
+  {min:45, t:"Ghost // Legend"}
+];
+
+/* difficulty tiers used to generate contracts */
+const DIFFS = [
+  {k:1, name:"Recon Gig",   cls:"d1", reqLv:0, checks:3, cred:[70,110],  xp:[45,75]},
+  {k:2, name:"Standard Op", cls:"d2", reqLv:1, checks:4, cred:[140,210], xp:[90,140]},
+  {k:3, name:"Hard Target", cls:"d3", reqLv:2, checks:5, cred:[260,380], xp:[170,250]},
+  {k:4, name:"Black Bag",   cls:"d4", reqLv:4, checks:6, cred:[480,700], xp:[330,480]}
+];
+
+/* ============================================================
+   state
+   ============================================================ */
+const SAVE_KEY = "operative_save_v1";
+let S = null;
+
+function freshState(name){
+  const skills = {};
+  PHASES.forEach((p,i)=> skills[p.id] = {lv:0, xp:0, unlocked: i===0});
+  return {
+    name:name||"anon", cred:0, totalXP:0, contractsCleared:0, correct:0,
+    skills, gear:[], contracts:[], solved:[], progress:{}, seed:Date.now()
+  };
+}
+function load(){
+  try{ const raw=localStorage.getItem(SAVE_KEY); if(raw){ S=JSON.parse(raw); return true; } }
+  catch(e){}
+  return false;
+}
+function save(){
+  try{ localStorage.setItem(SAVE_KEY, JSON.stringify(S)); }
+  catch(e){ /* storage may be unavailable; game still works in-memory */ }
+}
+
+/* ============================================================
+   leveling helpers
+   ============================================================ */
+function xpForLevel(lv){ // xp needed to go from lv -> lv+1
+  let base = 60 + lv*45;
+  if(has("gpu")) base = Math.round(base*0.9);
+  return base;
+}
+function has(gearId){ return S.gear.includes(gearId); }
+function skillLevel(id){ return S.skills[id].lv; }
+
+/* ---- progression pipeline: Teach/Example -> Practice -> Code -> Contract
+   Save keys unchanged: progress[id].studied / .drilled (operative_save_v1) ---- */
+function prog(id){ if(!S.progress) S.progress={}; if(!S.progress[id]) S.progress[id]={studied:false,drilled:false}; return S.progress[id]; }
+function codeOf(id){ return CHALLENGES.find(c=>c.phase===id); }
+function hasCode(id){ return !!codeOf(id); }
+function isCoded(id){ const c=codeOf(id); return c ? (S.solved||[]).indexOf(c.id)>-1 : true; }
+function academyDone(id){ const p=prog(id); return p.studied && p.drilled; }
+function codeReady(id){ return S.skills[id].unlocked && academyDone(id); }
+function contractReady(id){ return academyDone(id) && isCoded(id); }
+function nextStep(id){
+  const p=prog(id);
+  if(!p.studied) return {need:"study", label:"Learn the lesson (teach → example)", tab:"academy"};
+  if(!p.drilled) return {need:"drill", label:"Finish tiny practice", tab:"academy"};
+  if(hasCode(id) && !isCoded(id)) return {need:"code", label:"Clear the code challenge", tab:"codelab"};
+  return null;
+}
+function pipelineHTML(id){
+  const p=prog(id), code=hasCode(id);
+  const seg=(state,txt)=>{
+    const col = state==='done'?'var(--neon)' : state==='open'?'var(--cyan)' : 'var(--dim)';
+    const mk  = state==='done'?'✓' : state==='lock'?'🔒' : state==='na'?'–' : '○';
+    return `<span style="color:${col};white-space:nowrap">${mk} ${txt}</span>`;
+  };
+  const sStudy = p.studied?'done':'open';
+  const sDrill = p.drilled?'done':(p.studied?'open':'lock');
+  const sCode  = !code?'na':(isCoded(id)?'done':(codeReady(id)?'open':'lock'));
+  const sCon   = contractReady(id)?'open':'lock';
+  return `<div style="display:flex;gap:9px;flex-wrap:wrap;font-size:10px;margin:2px 0 4px">
+    ${seg(sStudy,'Learn')}<span class="dim">→</span>${seg(sDrill,'Practice')}${code?'<span class="dim">→</span>'+seg(sCode,'Code'):''}<span class="dim">→</span>${seg(sCon,'Contract')}</div>`;
+}
+function operativeLevel(){
+  let sum=0; PHASES.forEach(p=> sum+=S.skills[p.id].lv);
+  return 1+sum;
+}
+function avgMastery(){
+  const un = PHASES.filter(p=>S.skills[p.id].unlocked);
+  if(!un.length) return 0;
+  return un.reduce((a,p)=>a+S.skills[p.id].lv,0)/un.length;
+}
+function rankTitle(){
+  const a=avgMastery(); let r=RANKS[0];
+  RANKS.forEach(x=>{ if(a>=x.min) r=x; });
+  return r.t;
+}
+function rankTierIdx(){ const a=avgMastery(); let idx=0; RANKS.forEach((x,i)=>{ if(a>=x.min) idx=i; }); return idx; }
+const RANK_COLORS=["#6b7a90","#39ff14","#19e6ff","#ffb300","#b26bff","#ff3b5c","#ffd54a","#ffffff"];
+
+/* ---- THE PERSONAGE: a hooded operative that evolves with rank, level & gear ---- */
+function avatarSVG(mini){
+  const G=(S&&S.gear)||[];
+  const owns=id=>G.includes(id);
+  const tier=S?rankTierIdx():0;
+  const col=RANK_COLORS[tier];
+  const lv=S?operativeLevel():1;
+  const nodes=Math.min(lv,14);
+  const pts=[[32,80],[42,90],[50,76],[58,90],[68,80],[38,100],[62,100],[50,98],[30,68],[70,68],[44,72],[56,72],[36,88],[64,88]];
+  let dots="";
+  for(let i=0;i<nodes;i++){ const p=pts[i%pts.length]; dots+=`<circle cx="${p[0]}" cy="${p[1]}" r="1.7" fill="${col}" opacity="0.85"/>`; }
+  const visor = owns("intel") ? `<rect x="37.5" y="44.5" width="25" height="2.3" fill="${col}" opacity="0.9"/>` : "";
+  const shield = owns("vpn") ? `<path d="M50,70 l7,3 v6 q0,6 -7,9 q-7,-3 -7,-9 v-6 Z" fill="none" stroke="${col}" stroke-width="1.5" opacity="0.9"/>` : "";
+  const rig = owns("gpu") ? `<g opacity="0.65"><rect x="11" y="58" width="4" height="34" rx="1" fill="${col}"/><rect x="85" y="58" width="4" height="34" rx="1" fill="${col}"/></g>` : "";
+  const mentor = owns("mentor") ? `<path d="M70,116 L74,82 Q77,66 88,64 L92,116 Z" fill="#0b111a" stroke="${col}" stroke-width="0.8" opacity="0.4"/>` : "";
+  const dur = mini?"4s":"3s";
+  return `<svg viewBox="0 0 100 118" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+    <defs><filter id="ag"><feGaussianBlur stdDeviation="2.4"/></filter></defs>
+    <circle cx="50" cy="56" r="47" fill="none" stroke="${col}" stroke-width="3" opacity="0.14" filter="url(#ag)"/>
+    <circle cx="50" cy="56" r="47" fill="none" stroke="${col}" stroke-width="1.3" opacity="0.22"/>
+    ${rig}${mentor}
+    <path d="M18,118 L25,66 Q29,40 50,36 Q71,40 75,66 L82,118 Z" fill="#0b111a" stroke="${col}" stroke-width="1.2" opacity="0.95"/>
+    <path d="M33,46 Q29,18 50,14 Q71,18 67,46 Q58,37 50,37 Q42,37 33,46 Z" fill="#0d1420" stroke="${col}" stroke-width="1.2"/>
+    <ellipse cx="50" cy="47" rx="12.5" ry="13.5" fill="#04050a"/>
+    <ellipse cx="44.5" cy="46" rx="2.4" ry="2.9" fill="${col}"><animate attributeName="opacity" values="1;0.35;1" dur="${dur}" repeatCount="indefinite"/></ellipse>
+    <ellipse cx="55.5" cy="46" rx="2.4" ry="2.9" fill="${col}"><animate attributeName="opacity" values="1;0.35;1" dur="${dur}" repeatCount="indefinite"/></ellipse>
+    ${visor}${shield}${dots}
+  </svg>`;
+}
+function renderLoadout(containerId){
+  const c=document.getElementById(containerId); if(!c) return;
+  c.innerHTML="";
+  const R=80, cx=90, cy=90;
+  SHOP.forEach((it,i)=>{
+    const ang=(-90 + i*(360/SHOP.length))*Math.PI/180;
+    const x=cx+R*Math.cos(ang)-17, y=cy+R*Math.sin(ang)-17;
+    const s=document.createElement("div");
+    s.className="gear-slot "+(has(it.id)?"on":"off");
+    s.style.left=x+"px"; s.style.top=y+"px";
+    s.title=it.nm+(has(it.id)?" — equipped":" — locked");
+    s.textContent=it.ic;
+    c.appendChild(s);
+  });
+}
+function xpMult(){
+  let m=1;
+  if(has("coffee")) m+=0.15;
+  if(has("gpu")) m+=0.25;
+  if(has("mentor")) m+=0.10;
+  return m;
+}
+function credMult(){
+  let m=1;
+  if(has("vpn")) m+=0.20;
+  if(has("crypto")) m+=0.35;
+  return m;
+}
+function retriesAllowed(){
+  let r=0; if(has("debugger")) r+=1; if(has("mentor")) r+=1; return r;
+}
+function hintTokens(){ return has("wordlist")?1:0; }
+
+/* grant xp to a skill, handle level-ups + unlock next branch */
+function grantXP(skillId, amount){
+  const sk=S.skills[skillId];
+  sk.xp += amount; S.totalXP += amount;
+  let leveled=false;
+  while(sk.xp >= xpForLevel(sk.lv)){
+    sk.xp -= xpForLevel(sk.lv); sk.lv++; leveled=true;
+  }
+  if(leveled){
+    const ph=PHASES.find(p=>p.id===skillId);
+    toast(`▲ ${ph.name} → LVL ${sk.lv}`,"good");
+    // unlock next branch when this one hits lvl 1
+    const idx=PHASES.findIndex(p=>p.id===skillId);
+    if(idx+1<PHASES.length){
+      const next=S.skills[PHASES[idx+1].id];
+      if(!next.unlocked && sk.lv>=1){ next.unlocked=true; toast(`🔓 Unlocked: ${PHASES[idx+1].name}`,"gold"); }
+    }
+    checkRankUp();
+  }
+}
+let lastRank=null;
+function checkRankUp(){
+  const r=rankTitle();
+  if(lastRank && r!==lastRank) toast(`★ RANK UP — ${r}`,"gold");
+  lastRank=r;
+}
+
+/* ============================================================
+   deterministic-ish RNG for contract generation
+   ============================================================ */
+function rnd(max){ return Math.floor(Math.random()*max); }
+function pick(arr){ return arr[rnd(arr.length)]; }
+function randInt(a,b){ return a+Math.floor(Math.random()*(b-a+1)); }
+
+const TARGETS = ["Acme Dynamics","Northwind Bank","Vertex Health","GlobalParcel","IonGrid Utility",
+  "BlueHarbor Logistics","Quantum Fab","RedPine Media","Civic Gov Portal","Nimbus Cloud Co",
+  "Starlight Aero","Meridian Legal","OrbitalPay","FarmBot Ag","DeepCurrent Energy"];
+const VERBS = ["Breach","Assess","Shadow","Probe","Infiltrate","Map","Harvest from","Pivot through","Audit","Ghost"];
+const FLAVORS={
+  recon:["Client wants a footprint assessment — show them what's exposed.","Map the external attack surface before we go loud.","Quiet OSINT sweep: who, what, and where they're leaking.","Enumerate their perimeter without touching a single box."],
+  resource:["Stand up clean infrastructure before anyone touches the target.","Build the phishing + C2 kit and age the domains.","Prep redirectors and payloads — no contact yet.","Assemble the toolkit: lookalike domains, mail, redirectors."],
+  access:["Land the first foothold. Quietly.","Get a user to click — that's all we need.","Breach the perimeter through the human layer.","Turn one opened email into a shell."],
+  exec:["Prove you can run code on the box without lighting up the SOC.","Execute the payload using what's already on the host.","Get the beacon running — live off the land.","Run it in memory, leave nothing on disk."],
+  persist:["Make sure a reboot doesn't cost us the access.","Plant a foothold that survives a password reset.","Establish durable re-entry with minimal footprint.","One quiet persistence mechanism — no more."],
+  privesc:["We landed as a nobody. Become somebody.","Find the misconfig that hands us SYSTEM.","Escalate from user to admin — quietly.","Hunt the weak service and climb."],
+  evasion:["Their EDR is loud. Go dark.","Blind the sensors and clean the trail.","Slip past AV without tripping a single alert.","Obfuscate, unhook, disappear."],
+  creds:["Pull the keys to the kingdom.","Harvest hashes and crack what matters.","Get domain creds — we need to move.","Dump LSASS and work the tickets."],
+  discovery:["We're inside — now map it.","Chart the domain: users, trusts, the path to DA.","Find where the crown jewels live.","Graph the route to Domain Admin."],
+  lateral:["One box isn't the goal. Spread.","Pivot toward the objective, host by host.","Move laterally without waking the blue team.","Reuse those creds across the fleet."],
+  collection:["Find and stage what the client asked us to prove is reachable.","Gather the target data — quietly bundle it.","Locate the sensitive files and stage for pickup.","Sweep the shares, bag the secrets."],
+  c2:["Keep the channel alive and quiet.","Run the operation over a resilient C2 link.","Beacon home without getting burned.","Blend the callbacks into normal traffic."],
+  exfil:["Get the flag out past their egress controls.","Move the data out — low and slow.","Exfiltrate without tripping DLP.","Smuggle it through a channel they don't watch."],
+  impact:["Red-team the worst case so the client can survive it.","Simulate the endgame: encrypt, disrupt, measure response.","Prove the blast radius so they can shrink it.","Stress-test their recovery, not just their walls."]
+};
+
+function genContract(){
+  // weight toward difficulties the player can attempt
+  const opLv=operativeLevel();
+  const pool=DIFFS.filter(d=> opLv>=1 ); // all shown, gating handled by skill unlock
+  const diff=pick(pool);
+  // pick an unlocked phase appropriate to difficulty
+  const unlocked=PHASES.filter(p=>S.skills[p.id].unlocked);
+  const phase=pick(unlocked);
+  const credBonus=credMult();
+  return {
+    id:"c"+Math.random().toString(36).slice(2,9),
+    phase:phase.id,
+    diff:diff.k,
+    cls:diff.cls, diffName:diff.name,
+    target:pick(TARGETS),
+    verb:pick(VERBS),
+    checks:diff.checks,
+    brief: pick(FLAVORS[phase.id]||["Clear the skill-checks to complete the job."]),
+    tags: shuffle((ARSENAL[phase.id]||[]).slice()).slice(0,3),
+    cred: Math.round(randInt(diff.cred[0],diff.cred[1])*credBonus),
+    xp: randInt(diff.xp[0],diff.xp[1])
+  };
+}
+function boardSize(){
+  const u=PHASES.filter(p=>S.skills[p.id].unlocked).length;
+  return Math.min(16, 8 + (u-1)*2); // grows as you unlock phases
+}
+function refillContracts(){
+  S.contracts = S.contracts.filter(Boolean);
+  const n=boardSize();
+  while(S.contracts.length<n) S.contracts.push(genContract());
+}
+
+/* ============================================================
+   RENDER
+   ============================================================ */
+function renderHeader(){
+  const el=document.getElementById("hdrStats");
+  el.innerHTML=`
+    <span class="chip">RANK <b class="gold">${rankTitle()}</b></span>
+    <span class="chip">LVL <b class="cyan">${operativeLevel()}</b></span>
+    <span class="chip">CREDITS <b class="gold">₿${S.cred.toLocaleString()}</b></span>
+    <button class="btn sm ghost" id="hdrSave" title="saved automatically">◉ SAVED</button>
+  `;
+  const av=document.getElementById("hdrAvatar"); if(av) av.innerHTML=avatarSVG(true);
+}
+function renderContracts(){
+  refillContracts();
+  const el=document.getElementById("contractList");
+  el.innerHTML="";
+  S.contracts.forEach((c,i)=>{
+    const ph=PHASES.find(p=>p.id===c.phase);
+    const d=DIFFS.find(x=>x.k===c.diff);
+    const reqLv=d.reqLv;
+    const playerLv=skillLevel(c.phase);
+    const levelLocked = playerLv < reqLv;
+    const ns=nextStep(c.phase); // training pipeline gate
+    const div=document.createElement("div");
+    div.className="contract";
+    let btn;
+    if(ns){
+      btn=`<button class="btn" data-train="${i}" style="width:100%; border-color:var(--amber); color:var(--amber)">🔒 ${ns.label} →</button>`;
+    } else if(levelLocked){
+      btn=`<button class="btn" disabled>🔒 Needs ${ph.name} Lvl ${reqLv}</button>`;
+    } else {
+      btn=`<button class="btn" data-run="${i}" style="width:100%; border-color:${ph.color}">⏵ ACCEPT CONTRACT</button>`;
+    }
+    div.innerHTML=`
+      <div class="top">
+        <div>
+          <div class="ttl">${c.verb} ${c.target}</div>
+          <div class="meta">${ph.ic} ${ph.name.toUpperCase()}</div>
+        </div>
+        <span class="diff ${c.cls}">${c.diffName}</span>
+      </div>
+      ${pipelineHTML(c.phase)}
+      <div class="desc">${c.brief||phaseFlavor(ph)}</div>
+      ${c.tags&&c.tags.length?`<div style="display:flex;flex-wrap:wrap;gap:5px;margin:-4px 0 10px"><span class="dim" style="font-size:9px;letter-spacing:1px;align-self:center">TESTED ON:</span>${c.tags.map(t=>`<span class="node" style="font-size:9.5px;padding:2px 7px;color:var(--cyan)">${esc(t)}</span>`).join('')}</div>`:''}
+      <div class="payout"><span style="color:var(--gold)">${'◆'.repeat(c.checks||3)}</span><span>⚡ <b>${c.xp}</b> XP</span><span>💰 <b>₿${c.cred}</b></span></div>
+      ${btn}
+    `;
+    el.appendChild(div);
+  });
+  const bc=document.getElementById("boardCount");
+  if(bc){ const u=PHASES.filter(p=>S.skills[p.id].unlocked).length; bc.textContent=`${S.contracts.length} jobs · ${u}/14 phases unlocked`; }
+  const rr=document.getElementById("rerollBtn");
+  if(rr) rr.onclick=()=>{ S.contracts=[]; refillContracts(); renderContracts(); save(); toast("↻ Fresh jobs posted","good"); };
+  el.querySelectorAll("[data-run]").forEach(b=>{
+    b.onclick=()=> startMission(parseInt(b.dataset.run,10));
+  });
+  el.querySelectorAll("[data-train]").forEach(b=>{
+    b.onclick=()=>{
+      const c=S.contracts[parseInt(b.dataset.train,10)]; const ns=nextStep(c.phase);
+      if(ns && ns.need==="code"){ activateTab("codelab"); openChallenge(codeOf(c.phase).id); }
+      else { activateTab("academy"); openLesson(c.phase); }
+    };
+  });
+}
+function phaseFlavor(ph){
+  const map={
+    recon:"Client wants a footprint assessment. Show them what's exposed.",
+    resource:"Stand up clean infrastructure before anyone touches the target.",
+    access:"Get the first foothold. Quietly.",
+    exec:"Prove you can run code on the box without lighting up the SOC.",
+    persist:"Make sure a reboot doesn't cost us the access.",
+    privesc:"We landed as a nobody. Become somebody.",
+    evasion:"Their EDR is loud. Go dark.",
+    creds:"Pull the keys to the kingdom.",
+    discovery:"We're inside — now map it.",
+    lateral:"One box isn't the goal. Spread.",
+    collection:"Find and stage what the client asked us to prove is reachable.",
+    c2:"Keep the channel alive and quiet.",
+    exfil:"Get the flag out past their egress controls.",
+    impact:"Red-team the worst case so the client can survive it."
+  };
+  return map[ph.id]||"Clear the skill-checks to complete the job.";
+}
+
+function renderSkills(){
+  const el=document.getElementById("skillGrid");
+  el.innerHTML="";
+  PHASES.forEach((p,i)=>{
+    const sk=S.skills[p.id];
+    const need=xpForLevel(sk.lv);
+    const pct=Math.min(100,Math.round(sk.xp/need*100));
+    const div=document.createElement("div");
+    div.className="skill"+(sk.unlocked?"":" locked");
+    div.innerHTML=`
+      <div class="lv">LVL <b class="gold">${sk.lv}</b></div>
+      <div class="ph">PHASE ${String(i+1).padStart(2,"0")}</div>
+      <div class="nm"><span class="ic">${p.ic}</span>${p.name}</div>
+      <p>${p.blurb}</p>
+      <div class="bar"><i style="width:${pct}%"></i></div>
+      <div class="xpline"><span>${sk.xp} / ${need} XP</span><span>${pct}%</span></div>
+      ${sk.unlocked?pipelineHTML(p.id):''}
+    `;
+    el.appendChild(div);
+  });
+}
+
+function renderAcademy(){
+  const el=document.getElementById("academyGrid");
+  el.innerHTML="";
+  PHASES.forEach((p,i)=>{
+    const sk=S.skills[p.id];
+    const pr=prog(p.id);
+    const div=document.createElement("div");
+    div.className="skill";
+    let btnLabel="📖 START LESSON";
+    if(pr.studied && !pr.drilled) btnLabel="✏ CONTINUE — PRACTICE";
+    else if(pr.studied && pr.drilled) btnLabel="📖 REVIEW LESSON";
+    div.innerHTML=`
+      <div class="lv">${sk.unlocked?'<span class="neon">● LIVE</span>':'<span class="dim">○ preview</span>'}</div>
+      <div class="ph">PHASE ${String(i+1).padStart(2,"0")}</div>
+      <div class="nm"><span class="ic">${p.ic}</span>${p.name}</div>
+      ${pipelineHTML(p.id)}
+      <p style="min-height:36px">${p.blurb}</p>
+      <button class="btn sm" data-study="${p.id}" style="width:100%; border-color:${p.color}">${btnLabel}</button>
+    `;
+    el.appendChild(div);
+  });
+  el.querySelectorAll("[data-study]").forEach(b=> b.onclick=()=>openLesson(b.dataset.study));
+  const g=document.getElementById("goCodeLab"); if(g) g.onclick=()=>activateTab("codelab");
+}
+
+/* Lesson wizard: 0 teach → 1 example → 2 practice → 3 wrap (optional quiz) */
+let LESSON={id:null, step:0};
+function lessonStepsHTML(step){
+  const names=["1 TEACH","2 EXAMPLE","3 PRACTICE","4 QUIZ"];
+  return `<div class="lsteps">${names.map((n,i)=>{
+    const cls=i===step?'on':(i<step?'done':'');
+    return `<span class="lstep ${cls}">${n}</span>`;
+  }).join("")}</div>`;
+}
+function openLesson(id, step){
+  const p=PHASES.find(x=>x.id===id), L=LESSONS[id];
+  if(!p||!L) return;
+  const pr=prog(id);
+  // Resume: unfinished learners jump to the first incomplete step
+  if(step==null){
+    if(!pr.studied) step=0;
+    else if(!pr.drilled) step=2;
+    else step=0;
+  }
+  LESSON={id, step};
+  document.getElementById("lPhase").textContent=`LESSON // PHASE ${String(PHASES.indexOf(p)+1).padStart(2,"0")}`;
+  document.getElementById("lTitle").textContent=`${p.ic} ${p.name}`;
+  renderLessonStep();
+  document.getElementById("lessonOverlay").classList.add("show");
+}
+function renderLessonStep(){
+  const id=LESSON.id, step=LESSON.step;
+  const p=PHASES.find(x=>x.id===id), L=LESSONS[id];
+  const cc=codeOf(id);
+  const body=document.getElementById("lBody");
+  const nav=(backLbl, nextLbl, nextFn, extra="")=>`
+    <div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap">
+      ${backLbl?`<button class="btn ghost" id="lBack">${backLbl}</button>`:``}
+      <span style="flex:1"></span>
+      ${extra}
+      ${nextLbl?`<button class="btn" id="lNext" style="border-color:var(--neon);color:#fff">${nextLbl}</button>`:``}
+    </div>`;
+
+  if(step===0){
+    const toolRows=L.tools.map(t=>`<div style="margin:6px 0"><span class="tool">${esc(t[0])}</span> <span class="dim">— ${esc(t[1])}</span></div>`).join("");
+    body.innerHTML=`
+      ${lessonStepsHTML(0)}
+      <div class="dim" style="font-size:11px;letter-spacing:1.5px;margin-bottom:6px">THE IDEA — BEGINNER BRIEF</div>
+      <div class="teach-box">${L.teach||L.intro}</div>
+      <div class="dim" style="font-size:11px;letter-spacing:1.5px;margin:12px 0 4px">NAMES YOU'LL HEAR</div>
+      <div style="font-size:12.5px;margin-bottom:12px">${toolRows}</div>
+      <div class="explain show" style="border-left-color:var(--purple)"><span class="blue">Defender's view:</span> ${L.defend}</div>
+      ${nav(null,"NEXT — WALKED EXAMPLE ⏵",null)}`;
+    document.getElementById("lNext").onclick=()=>{ LESSON.step=1; renderLessonStep(); };
+  } else if(step===1){
+    const ex=(L.example||[]).map(function(e,i){
+      let inner=`<div class="exn">${esc(e.n||("STEP "+(i+1)))}</div><div style="font-size:12.5px">${e.t||""}</div>`;
+      if(e.code) inner+=`<pre class="ex-code" style="margin-top:8px">${esc(e.code)}</pre>`;
+      return `<div class="ex-step">${inner}</div>`;
+    }).join("");
+    body.innerHTML=`
+      ${lessonStepsHTML(1)}
+      <div class="dim" style="font-size:11px;letter-spacing:1.5px;margin-bottom:6px">WALKED EXAMPLE — FOLLOW ALONG</div>
+      <p class="hint" style="margin:0 0 8px">Read each beat. Code snippets are annotated training demos on fake data — not live attack tooling.</p>
+      ${ex||`<div class="teach-box">${L.intro}</div>`}
+      ${nav("← TEACH","NEXT — TINY PRACTICE ⏵",null)}`;
+    document.getElementById("lBack").onclick=()=>{ LESSON.step=0; renderLessonStep(); };
+    document.getElementById("lNext").onclick=()=>{
+      // Finishing teach+example marks studied (save-compatible)
+      if(!prog(id).studied){ prog(id).studied=true; persist(); toast("✓ Lesson studied — practice next","good"); }
+      LESSON.step=2; renderLessonStep();
+    };
+  } else if(step===2){
+    const pr=L.practice||{kind:"blank",prompt:"Type ok to continue.",answer:"ok",alts:[],explain:"Practice complete."};
+    const isSnip=pr.kind==="snippet";
+    body.innerHTML=`
+      ${lessonStepsHTML(2)}
+      <div class="dim" style="font-size:11px;letter-spacing:1.5px;margin-bottom:6px">TINY PRACTICE — CHECK YOURSELF</div>
+      <div class="teach-box">${pr.prompt}</div>
+      ${isSnip?`<pre class="ex-code" style="margin-bottom:10px">${esc(pr.starter)}</pre>
+        <input class="prac-input" id="pracAns" placeholder="${esc(pr.placeholder||'fill the blank…')}" autocomplete="off">`
+        :`<input class="prac-input" id="pracAns" placeholder="${esc(pr.placeholder||'your answer…')}" autocomplete="off">`}
+      <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn" id="pracCheck" style="border-color:var(--cyan);color:#fff">CHECK ANSWER</button>
+        <button class="btn ghost sm" id="pracHint">💡 HINT</button>
+      </div>
+      <div class="prac-fb" id="pracFb"></div>
+      ${nav("← EXAMPLE", prog(id).drilled?"NEXT — OPTIONAL QUIZ ⏵":null, null,
+        prog(id).drilled?``:`<button class="btn" id="lSkipQuiz" style="display:none;border-color:var(--neon);color:#fff">NEXT — OPTIONAL QUIZ ⏵</button>`)}`;
+    document.getElementById("lBack").onclick=()=>{ LESSON.step=1; renderLessonStep(); };
+    const fb=document.getElementById("pracFb");
+    const showFb=(ok,msg)=>{ fb.className="prac-fb show "+(ok?"ok":"bad"); fb.innerHTML=msg; };
+    document.getElementById("pracHint").onclick=()=>toast(pr.hint||"Re-read the example.","gold");
+    document.getElementById("pracCheck").onclick=()=>{
+      const raw=(document.getElementById("pracAns").value||"").trim();
+      const norm=s=>String(s).toLowerCase().replace(/\s+/g," ").trim();
+      let ok=false;
+      if(isSnip){
+        const answers=(pr.blankAnswers||[]).map(norm);
+        ok=answers.indexOf(norm(raw))>-1;
+      } else {
+        const answers=[pr.answer].concat(pr.alts||[]).map(norm);
+        ok=answers.indexOf(norm(raw))>-1
+          || answers.some(a=>norm(raw)===a || norm(raw).indexOf(a)>-1 || a.indexOf(norm(raw))>-1 && norm(raw).length>=3);
+      }
+      if(ok){
+        if(!prog(id).drilled){ prog(id).drilled=true; persist(); toast("✓ Practice cleared","good"); }
+        showFb(true,`<b class="neon">✓ CORRECT.</b> ${pr.explain||""}`);
+        const skip=document.getElementById("lSkipQuiz");
+        if(skip){ skip.style.display=""; skip.onclick=()=>{ LESSON.step=3; renderLessonStep(); }; }
+        else {
+          const nx=document.getElementById("lNext");
+          if(nx) nx.onclick=()=>{ LESSON.step=3; renderLessonStep(); };
+        }
+      } else {
+        showFb(false,`<b class="red">Not yet.</b> ${pr.hint?("Hint: "+pr.hint):"Re-read the teach + example, then try again."}`);
+      }
+    };
+    document.getElementById("pracAns").addEventListener("keydown",e=>{ if(e.key==="Enter") document.getElementById("pracCheck").click(); });
+    if(prog(id).drilled){
+      const nx=document.getElementById("lNext");
+      if(nx) nx.onclick=()=>{ LESSON.step=3; renderLessonStep(); };
+    }
+  } else {
+    // step 3 — wrap + optional short quiz
+    body.innerHTML=`
+      ${lessonStepsHTML(3)}
+      <div class="dim" style="font-size:11px;letter-spacing:1.5px;margin-bottom:6px">OPTIONAL SHORT QUIZ</div>
+      <div class="teach-box">You've learned the idea, walked an example, and cleared a tiny practice. A short quiz is <b>optional</b> — zero stakes, just reinforcement. Contracts unlock from practice; the quiz is extra reps.</div>
+      <div class="explain show" style="border-left-color:var(--cyan)">Pipeline for this phase: <b class="neon">Learn ✓</b> → <b class="neon">Practice ✓</b>${cc?` → Code Lab (${esc(cc.title)})`:``} → Contract</div>
+      ${ARSENAL[id]?`<div class="dim" style="font-size:11px;letter-spacing:1.5px;margin:14px 0 6px">REFERENCE NAMES <span style="opacity:.6">— conceptual catalog</span></div><div>${ARSENAL[id].map(t=>`<span class="node" style="display:inline-block;margin:2px 3px;font-size:11px">${esc(t)}</span>`).join("")}</div>`:``}
+      <div style="margin-top:18px;display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn ghost" id="lBack">← PRACTICE</button>
+        <span style="flex:1"></span>
+        <button class="btn" id="lQuiz" style="border-color:var(--amber);color:var(--amber)">▶ SHORT QUIZ (optional)</button>
+        ${cc&&prog(id).drilled?`<button class="btn" id="lCode" style="border-color:var(--cyan);color:#fff">💻 CODE LAB</button>`:``}
+        <button class="btn" id="lDone" style="border-color:var(--neon);color:#fff">DONE — BACK TO ACADEMY</button>
+      </div>
+      <p class="hint" style="margin-top:10px">Quiz draws a few questions from this phase. Misses only teach — no XP, no credits, no failure.</p>`;
+    document.getElementById("lBack").onclick=()=>{ LESSON.step=2; renderLessonStep(); };
+    document.getElementById("lQuiz").onclick=()=>{ closeLesson(); startDrill(id); };
+    document.getElementById("lDone").onclick=closeLesson;
+    if(cc&&prog(id).drilled) document.getElementById("lCode").onclick=()=>{ closeLesson(); activateTab("codelab"); openChallenge(cc.id); };
+  }
+}
+function closeLesson(){ document.getElementById("lessonOverlay").classList.remove("show"); LESSON={id:null,step:0}; renderAcademy(); }
+
+/* ---- CODE LAB: safe sandboxed runner + simulation ---- */
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+
+function runUserCode(code, env, cb){
+  const SRC = `
+self.onmessage = function(e){
+  var d = e.data, logs = [];
+  function print(){ logs.push([].slice.call(arguments).map(function(x){ try{return (typeof x==='object')?JSON.stringify(x):String(x);}catch(_){return String(x);} }).join(' ')); }
+  var result, error = null;
+  try{
+    var fn = new Function('env','print', d.code + "\\n;return (typeof solve==='function') ? solve(env) : undefined;");
+    result = fn(d.env, print);
+  }catch(err){ error = String((err && err.message) || err); }
+  try{ self.postMessage({result:result, logs:logs, error:error}); }
+  catch(_){ self.postMessage({result:(result===undefined?undefined:String(result)), logs:logs, error:error}); }
+};`;
+  let url, w;
+  try{
+    url = URL.createObjectURL(new Blob([SRC],{type:"application/javascript"}));
+    w = new Worker(url);
+  }catch(err){ cb({error:"Sandbox unavailable in this view — try opening the artifact directly.", logs:[]}); if(url)URL.revokeObjectURL(url); return; }
+  const to=setTimeout(function(){ try{w.terminate();}catch(e){} URL.revokeObjectURL(url); cb({error:"⏱ Timed out (possible infinite loop) — program terminated.", logs:[]}); }, 2500);
+  w.onmessage=function(ev){ clearTimeout(to); try{w.terminate();}catch(e){} URL.revokeObjectURL(url); cb(ev.data); };
+  w.onerror=function(er){ clearTimeout(to); try{w.terminate();}catch(e){} URL.revokeObjectURL(url); cb({error:String(er.message||"worker error"), logs:[]}); };
+  w.postMessage({code:code, env:env});
+}
+
+function listSim(ch,res,exp){
+  const all=Array.from(new Set(exp.concat(res)));
+  const chips=all.map(function(x){
+    const inExp=exp.indexOf(x)>-1, inRes=res.indexOf(x)>-1;
+    let st,mk;
+    if(inExp&&inRes){st="color:var(--ok);border-color:rgba(57,255,20,.5)";mk="✓ hit";}
+    else if(!inExp&&inRes){st="color:var(--red);border-color:rgba(255,59,92,.5)";mk="✕ false +";}
+    else {st="color:var(--amber);border-color:rgba(255,179,0,.5)";mk="⚠ missed";}
+    return `<span class="node" style="${st}">${esc(x)} <small>${mk}</small></span>`;
+  });
+  return `<div class="dim" style="font-size:10px;margin-bottom:6px">SIMULATION — ${esc(ch.simLabel||'targets')}</div><div class="hostgrid">${chips.join('')||'<span class="dim">— no items —</span>'}</div>`;
+}
+function beaconSim(env,exp,r){
+  const pings=(env.pings||[]);
+  const marks=pings.map(function(t){return `<span class="node">${t}s</span>`;}).join(' ');
+  return `<div class="dim" style="font-size:10px;margin-bottom:6px">SIMULATION — callback timeline</div><div class="hostgrid">${marks}</div>
+    <div class="dim" style="font-size:11px;margin-top:6px">steady interval → <b>${exp===0?'none detected':exp+'s'}</b> · your answer: <b>${esc(String(r))}</b></div>`;
+}
+function machineSim(ch, result, exp){
+  const m=MACHINE[ch.id]||{side:ch.side,prompt:"console:~#",cmd:"run",unit:"item",ok:"MATCH",fp:"false positive",miss:"MISSED"};
+  const atk = m.side==='attack';
+  const title = atk ? ('TARGET // '+(m.host||'remote')) : 'SOC CONSOLE // monitoring';
+  const lines=[];
+  lines.push(['cmd', m.prompt+' '+m.cmd]);
+  if(ch.kind==='string'){
+    const ok=String(result==null?'':result).trim()===String(exp).trim();
+    lines.push(['mut','intercepted blob: '+String(ch.env.blob).slice(0,32)+'…']);
+    lines.push(['mut','decoding base64 →']);
+    lines.push([ok?'ok':'miss', '  '+String(result)]);
+    lines.push([ok?'ok':'miss', ok?'[+] payload revealed — intent recovered':'[!] wrong output — still obfuscated']);
+  } else if(ch.kind==='number'){
+    const pings=(ch.env.pings||[]);
+    lines.push(['mut','callbacks observed: '+pings.map(t=>t+'s').join('  ')]);
+    const gaps=[]; for(let i=1;i<pings.length;i++)gaps.push(pings[i]-pings[i-1]);
+    lines.push(['mut','inter-arrival gaps: '+gaps.join('  ')]);
+    const pass=(exp===0)?(Number(result)===0):(Math.abs(Number(result)-exp)<=1);
+    lines.push([pass?'ok':'miss', exp===0?('[ ok ] traffic irregular — no beacon  (you said: '+result+')'):('[ALERT] steady '+exp+'s beacon — implant detected  (you said: '+result+')')]);
+  } else {
+    const res=Array.isArray(result)?result.map(String):[];
+    const expS=exp.map(String);
+    lines.push(['mut', atk?('engaging '+expS.length+' candidate '+m.unit+'(s)…'):('sweeping events for '+m.unit+' anomalies…')]);
+    expS.forEach(function(x){
+      if(res.indexOf(x)>-1) lines.push(['ok', (atk?'[+] ':'[ALERT] ')+x+'  '+m.ok]);
+      else lines.push(['miss', (atk?'[!] ':'[MISS] ')+x+'  '+m.miss]);
+    });
+    res.filter(function(x){return expS.indexOf(x)<0;}).forEach(function(x){
+      lines.push(['fp', (atk?'[-] ':'[ ok ] ')+x+'  '+m.fp]);
+    });
+    const good=res.filter(function(x){return expS.indexOf(x)>-1;}).length;
+    lines.push(['mut','── '+good+'/'+expS.length+' '+m.unit+'(s) handled correctly ──']);
+  }
+  const body=lines.map(function(l,i){ return `<div class="ln ${l[0]}" style="animation-delay:${(i*0.11).toFixed(2)}s">${esc(l[1])}</div>`; }).join('');
+  return `<div class="dim" style="font-size:10px;margin-bottom:5px">LIVE SIMULATION — what your program did on the machine</div>
+    <div class="term"><div class="ln hd" style="animation-delay:0s">◉ ${esc(title)}</div>${body}<div class="ln mut" style="animation-delay:${(lines.length*0.11).toFixed(2)}s">${esc(m.prompt)} <span class="cur neon">█</span></div></div>`;
+}
+function grade(ch,result){
+  const exp=ch.expected(ch.env);
+  let pass, feedback;
+  if(ch.kind==="string"){
+    pass=String(result==null?'':result).trim()===String(exp).trim();
+    feedback=pass?"Decoded correctly.":"Output doesn't match the expected plaintext.";
+  } else if(ch.kind==="number"){
+    const r=Number(result); pass=(exp===0)?(r===0):(Math.abs(r-exp)<=1);
+    feedback=pass?("Interval locked at ~"+exp+"s."):("Expected "+(exp===0?"no steady beacon (0)":"~"+exp+"s")+", got "+String(result)+".");
+  } else {
+    const res=Array.isArray(result)?result.map(String):[];
+    const expS=exp.map(String);
+    const fp=res.filter(function(x){return expS.indexOf(x)<0;});
+    const miss=expS.filter(function(x){return res.indexOf(x)<0;});
+    const tp=res.filter(function(x){return expS.indexOf(x)>-1;});
+    pass=fp.length===0&&miss.length===0;
+    feedback=`flagged ${res.length} · ✓ ${tp.length} correct · ✕ ${fp.length} false-positive · ⚠ ${miss.length} missed`;
+  }
+  return {pass, feedback, sim:machineSim(ch,result,exp)};
+}
+
+let CODE=null;
+function openChallenge(id){
+  const ch=CHALLENGES.find(function(c){return c.id===id;}); if(!ch) return;
+  CODE={ch:ch};
+  const ph=PHASES.find(function(p){return p.id===ch.phase;});
+  const solved=(S.solved||[]).indexOf(id)>-1;
+  const R=REWARDS[ch.diff-1];
+  document.getElementById("cPhase").textContent=`${ph.ic} ${ph.name.toUpperCase()} // ${ch.side==='attack'?'OFFENSE':'DEFENSE'}${solved?' · ✓ MASTERED':''}`;
+  document.getElementById("cTitle").textContent=ch.title;
+  document.getElementById("cBody").innerHTML=`
+    <div style="display:flex;gap:8px;align-items:center;margin-bottom:10px;flex-wrap:wrap">
+      <span class="sidebadge ${ch.side==='attack'?'atk':'def'}">${ch.side==='attack'?'● OFFENSE':'● DEFENSE'}</span>
+      <span class="diff d${ch.diff}">DIFF ${ch.diff}</span>
+      <span class="dim" style="font-size:11px">reward <b class="cyan">${R.xp} XP</b> · <b class="gold">₿${R.cred}</b> ${solved?'<span class="neon">(banked)</span>':''}</span>
+    </div>
+    <div class="qtext" style="font-size:13px">${ch.brief}</div>
+    <div class="dim" style="font-size:11px;margin:6px 0 4px">INPUT — your code receives this as <span class="cyan">env</span>:</div>
+    <div class="console" style="min-height:0;max-height:130px">${esc(JSON.stringify(ch.env,null,1))}</div>
+    <div class="dim" style="font-size:11px;margin:12px 0 4px">YOUR PROGRAM — write <span class="cyan">solve(env)</span> and <span class="cyan">return</span> the answer. <span class="cyan">print(...)</span> logs for debugging.</div>
+    <textarea class="editor" id="cEditor" spellcheck="false"></textarea>
+    <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;align-items:center">
+      <button class="btn" id="cRun" style="border-color:var(--neon);color:#fff">▶ LAUNCH</button>
+      <button class="btn sm ghost" id="cReset">↺ reset</button>
+      <button class="btn sm ghost" id="cWhy">🔍 why each line</button>
+      <button class="btn sm ghost" id="cSol">💡 reveal solution</button>
+      <span style="flex:1"></span>
+      <span class="hint">hint: ${esc(ch.hint||'')}</span>
+    </div>
+    <div class="console" id="cConsole"><span class="dim">// output appears here after you launch</span></div>
+    <div id="cSim"></div>
+  `;
+  const ta=document.getElementById("cEditor"); ta.value=ch.starter;
+  ta.addEventListener("keydown",function(e){ if(e.key==="Tab"){e.preventDefault(); const s=ta.selectionStart,en=ta.selectionEnd; ta.value=ta.value.slice(0,s)+"  "+ta.value.slice(en); ta.selectionStart=ta.selectionEnd=s+2;} });
+  document.getElementById("cRun").onclick=function(){launchCode(ch);};
+  document.getElementById("cReset").onclick=function(){ ta.value=ch.starter; document.getElementById("cConsole").innerHTML='<span class="dim">// reset</span>'; document.getElementById("cSim").innerHTML=""; };
+  document.getElementById("cSol").onclick=function(){ revealSolution(ch); };
+  document.getElementById("cWhy").onclick=function(){ explainLines(ch); };
+  document.getElementById("codeOverlay").classList.add("show");
+}
+function launchCode(ch){
+  const code=document.getElementById("cEditor").value;
+  const con=document.getElementById("cConsole");
+  con.innerHTML='<span class="dim">⟳ launching in sandbox…</span>';
+  runUserCode(code, JSON.parse(JSON.stringify(ch.env)), function(out){
+    let html="";
+    if(out.logs && out.logs.length) html+=out.logs.map(esc).join("\n")+"\n";
+    if(out.error){ con.innerHTML=html+`<span class="red">✕ ${esc(out.error)}</span>`; document.getElementById("cSim").innerHTML=""; return; }
+    html+=`<span class="dim">→ returned:</span> ${esc(typeof out.result==='object'?JSON.stringify(out.result):String(out.result))}`;
+    con.innerHTML=html;
+    const g=grade(ch,out.result);
+    document.getElementById("cSim").innerHTML=`<div class="simbox"><div style="font-size:12.5px;margin-bottom:6px">${g.pass?'<b class="neon">✓ OBJECTIVE COMPLETE</b>':'<b class="amber">◐ NOT YET</b>'} <span class="dim">— ${esc(g.feedback)}</span></div>${g.sim}</div>`;
+    if(g.pass){
+      if((S.solved||[]).indexOf(ch.id)<0){
+        if(!S.solved) S.solved=[];
+        S.solved.push(ch.id);
+        const R=REWARDS[ch.diff-1];
+        grantXP(ch.phase,R.xp); S.cred+=R.cred;
+        toast(`✓ Program worked — +${R.xp} XP · +₿${R.cred}`,"gold");
+        persist(); renderHeader();
+      } else {
+        toast("✓ Clean run (already mastered)","good");
+      }
+    }
+  });
+}
+function revealSolution(ch){
+  document.getElementById("cConsole").innerHTML=`<span class="cyan">// model solution</span>\n${esc(ch.solutionCode)}`;
+  document.getElementById("cSim").innerHTML=`<div class="simbox"><span class="blue">Why it works:</span> ${ch.explain}</div>`;
+}
+function explainLines(ch){
+  const w=WALK[ch.id];
+  if(!w){ revealSolution(ch); return; }
+  const rows=w.map(function(ln,i){
+    return `<div class="wline" data-wi="${i}"><pre class="wcode">${esc(ln[0])}</pre><div class="wwhy"><span class="blue">why:</span> ${esc(ln[1])}</div></div>`;
+  }).join('');
+  document.getElementById("cSim").innerHTML=`<div class="simbox">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px">
+      <b class="cyan">🔍 Line-by-line — tap a line to ask "why?"</b>
+      <button class="btn sm ghost" id="wAll">reveal all</button>
+    </div>${rows}</div>`;
+  document.querySelectorAll(".wline").forEach(function(el){
+    el.onclick=function(){ el.classList.toggle("open"); el.querySelector(".wwhy").classList.toggle("show"); };
+  });
+  document.getElementById("wAll").onclick=function(){
+    document.querySelectorAll(".wline").forEach(function(el){ el.classList.add("open"); el.querySelector(".wwhy").classList.add("show"); });
+  };
+}
+function renderCodeLab(){
+  const el=document.getElementById("codeGrid"); el.innerHTML="";
+  CHALLENGES.forEach(function(ch){
+    const ph=PHASES.find(function(p){return p.id===ch.phase;});
+    const solved=(S.solved||[]).indexOf(ch.id)>-1;
+    const R=REWARDS[ch.diff-1];
+    const unlocked=S.skills[ch.phase].unlocked;
+    const ready=codeReady(ch.phase);
+    const d=document.createElement("div");
+    d.className="contract";
+    let btn;
+    if(!unlocked){ btn=`<button class="btn" disabled>🔒 Reach ${ph.name} first</button>`; }
+    else if(!ready){ btn=`<button class="btn" data-trainc="${ch.phase}" style="width:100%;border-color:var(--amber);color:var(--amber)">🔒 Finish Academy lesson (teach → practice) →</button>`; }
+    else { btn=`<button class="btn" data-code="${ch.id}" style="width:100%;border-color:var(--cyan)">${solved?'↻ REOPEN EDITOR':'⏵ OPEN EDITOR'}</button>`; }
+    d.innerHTML=`
+      <div class="top">
+        <div><div class="ttl">${ch.title}</div><div class="meta">${ph.ic} ${ph.name.toUpperCase()}</div></div>
+        <span class="sidebadge ${ch.side==='attack'?'atk':'def'}">${ch.side==='attack'?'OFFENSE':'DEFENSE'}</span>
+      </div>
+      ${pipelineHTML(ch.phase)}
+      <div class="desc">${ch.brief.replace(/<\/?b>/g,'')}</div>
+      <div class="payout"><span>⚡ <b>${R.xp}</b> XP</span><span>💰 <b>₿${R.cred}</b></span><span>${solved?'<span class="neon">✓ mastered</span>':'<span class="dim">diff '+ch.diff+'</span>'}</span></div>
+      ${btn}
+    `;
+    el.appendChild(d);
+  });
+  el.querySelectorAll("[data-code]").forEach(function(b){ b.onclick=function(){ openChallenge(b.dataset.code); }; });
+  el.querySelectorAll("[data-trainc]").forEach(function(b){ b.onclick=function(){ activateTab("academy"); openLesson(b.dataset.trainc); }; });
+  const g=document.getElementById("goCodeLab"); if(g) g.onclick=function(){ activateTab("codelab"); };
+}
+
+function renderShop(){
+  const el=document.getElementById("shopGrid");
+  el.innerHTML="";
+  SHOP.forEach(it=>{
+    const owned=has(it.id);
+    const afford=S.cred>=it.cost;
+    const div=document.createElement("div");
+    div.className="item"+(owned?" owned":"");
+    div.innerHTML=`
+      <div class="inm"><span>${it.ic}</span>${it.nm}</div>
+      <div class="ides">${it.desc}</div>
+      ${owned
+        ? `<div class="owned-badge">✓ ACQUIRED</div>`
+        : `<div style="display:flex; justify-content:space-between; align-items:center">
+             <span class="cost">₿${it.cost}</span>
+             <button class="btn sm" data-buy="${it.id}" ${afford?"":"disabled"} style="${afford?'border-color:var(--gold); color:var(--gold)':''}">BUY</button>
+           </div>`}
+    `;
+    el.appendChild(div);
+  });
+  el.querySelectorAll("[data-buy]").forEach(b=> b.onclick=()=>buy(b.dataset.buy));
+}
+function buy(id){
+  const it=SHOP.find(x=>x.id===id);
+  if(!it||has(id)||S.cred<it.cost) return;
+  S.cred-=it.cost; S.gear.push(id);
+  toast(`🛒 Acquired: ${it.nm}`,"gold");
+  persist(); renderAll();
+}
+
+function renderDossier(){
+  document.getElementById("dCodename").textContent=S.name;
+  document.getElementById("dRank").textContent=rankTitle();
+  document.getElementById("dLevel").textContent=operativeLevel();
+  document.getElementById("dXP").textContent=S.totalXP.toLocaleString();
+  document.getElementById("dCred").textContent="₿"+S.cred.toLocaleString();
+  document.getElementById("dContracts").textContent=S.contractsCleared;
+  document.getElementById("dCorrect").textContent=S.correct;
+  const un=PHASES.filter(p=>S.skills[p.id].unlocked).length;
+  document.getElementById("dUnlocked").textContent=`${un} / 14`;
+  document.getElementById("dGear").textContent=S.gear.length;
+  const av=document.getElementById("dAvatar"); if(av) av.innerHTML=avatarSVG();
+  renderLoadout("dLoadout");
+  document.getElementById("dAvaTier").textContent = (RANKS[rankTierIdx()].t).toUpperCase();
+  const t=document.getElementById("masteryTable");
+  t.innerHTML=PHASES.map(p=>{
+    const sk=S.skills[p.id];
+    const bars="█".repeat(Math.min(10,sk.lv))+"░".repeat(Math.max(0,10-sk.lv));
+    return `<tr><td>${p.ic} ${p.name}</td><td class="mono" style="color:${sk.unlocked?p.color:'var(--dim)'}">${sk.unlocked?bars:"— locked —"}</td><td class="r">${sk.lv}</td></tr>`;
+  }).join("");
+}
+
+function renderAll(){
+  renderHeader(); renderContracts(); renderSkills(); renderShop(); renderDossier();
+  save();
+}
+function persist(){ save(); }
+
+/* ============================================================
+   MISSION FLOW
+   ============================================================ */
+let MISSION=null;
+function startMission(idx){
+  const c=S.contracts[idx];
+  const ph=PHASES.find(p=>p.id===c.phase);
+  // choose 3 unique questions from the phase
+  const want=c.checks||3;
+  const qs=shuffle(ph.q.slice()).slice(0,Math.min(want,ph.q.length));
+  MISSION={c, idx, ph, qs, i:0, correct:0, retries:retriesAllowed(), hints:hintTokens(), failed:false};
+  document.getElementById("mPhase").textContent=`${ph.ic} ${ph.name.toUpperCase()} // ${c.diffName}`;
+  document.getElementById("mTitle").textContent=`${c.verb} ${c.target}`;
+  document.getElementById("missionOverlay").classList.add("show");
+  renderQuestion();
+}
+function shuffle(a){ for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]];} return a; }
+
+function startDrill(phaseId){
+  const ph=PHASES.find(p=>p.id===phaseId);
+  // Short optional quiz AFTER teach/example/practice — a few questions, no stakes
+  const qs=shuffle(ph.q.slice()).slice(0, Math.min(3, ph.q.length));
+  MISSION={c:null, idx:-1, ph, qs, i:0, correct:0, retries:Infinity, hints:0, failed:false, practice:true};
+  document.getElementById("mPhase").textContent=`${ph.ic} ${ph.name.toUpperCase()} // OPTIONAL QUIZ`;
+  document.getElementById("mTitle").textContent="Short quiz — no stakes (learn check)";
+  document.getElementById("missionOverlay").classList.add("show");
+  renderQuestion();
+}
+
+function renderQuestion(){
+  const m=MISSION, body=document.getElementById("mBody");
+  if(m.i>=m.qs.length){ return finishMission(); }
+  const qd=m.qs[m.i];
+  // shuffle options but track correct
+  const opts=qd.o.map((text,idx)=>({text,correct:idx===qd.a}));
+  shuffle(opts);
+  m._opts=opts;
+  body.innerHTML=`
+    <div class="qnum">SKILL-CHECK ${m.i+1} / ${m.qs.length} · retries left: ${m.retries} · hints: ${m.hints}</div>
+    <div class="qtext">${qd.q}</div>
+    <div id="optWrap">${opts.map((o,k)=>`<button class="opt" data-k="${k}">${String.fromCharCode(65+k)}) ${o.text}</button>`).join("")}</div>
+    <div style="margin-top:12px; display:flex; gap:8px">
+      ${m.hints>0?`<button class="btn sm ghost" id="useHint">💡 USE HINT (remove one wrong)</button>`:``}
+    </div>
+    <div class="explain" id="explain"></div>
+    <div id="afterBtns" style="margin-top:14px; display:none">
+      <button class="btn" id="nextBtn" style="width:100%; border-color:var(--cyan); color:#fff">CONTINUE ⏵</button>
+    </div>
+  `;
+  body.querySelectorAll(".opt").forEach(b=> b.onclick=()=>answer(parseInt(b.dataset.k,10)));
+  const hb=document.getElementById("useHint");
+  if(hb) hb.onclick=useHint;
+}
+function useHint(){
+  const m=MISSION; if(m.hints<=0) return;
+  const wrongs=[...document.querySelectorAll(".opt")].filter((b,k)=>!m._opts[k].correct && !b.disabled);
+  if(wrongs.length>1){
+    const victim=wrongs[rnd(wrongs.length-1)];
+    victim.disabled=true; victim.style.opacity=".3";
+    m.hints--;
+    document.getElementById("useHint").remove();
+    toast("💡 One wrong answer eliminated","good");
+  }
+}
+function answer(k){
+  const m=MISSION, qd=m.qs[m.i], opts=m._opts;
+  const chosen=opts[k];
+  const btns=document.querySelectorAll(".opt");
+  btns.forEach((b,idx)=>{ b.disabled=true;
+    if(opts[idx].correct) b.classList.add("correct");
+    if(idx===k && !chosen.correct) b.classList.add("wrong");
+  });
+  const hb=document.getElementById("useHint"); if(hb) hb.remove();
+  const ex=document.getElementById("explain");
+  let extra = has("intel") ? `<div style="margin-top:8px" class="dim">📰 Intel feed: real red teams document every finding — the report is the actual deliverable, not the shell.</div>` : "";
+  if(chosen.correct){
+    m.correct++; if(!m.practice) S.correct++;
+    ex.innerHTML=`<b class="neon">✓ CORRECT.</b> ${qd.e}${extra}`;
+    toast(m.practice?"✓ Nailed it":"✓ Skill-check passed","good");
+  } else {
+    ex.innerHTML=`<b class="red">✕ ${m.practice?'REVIEW THIS.':'MISS.'}</b> ${qd.e}${extra}`;
+    if(m.practice){
+      /* practice never fails */
+    } else if(m.retries>0){
+      m.retries--;
+      toast(`✕ Missed — retry burned (${m.retries} left)`,"bad");
+    } else {
+      m.failed=true;
+      toast("✕ Missed — no retries left","bad");
+    }
+  }
+  ex.classList.add("show");
+  document.getElementById("afterBtns").style.display="block";
+  document.getElementById("nextBtn").onclick=()=>{
+    if(m.failed){ return finishMission(); }
+    m.i++; renderQuestion();
+  };
+}
+function finishMission(){
+  const m=MISSION;
+  const body=document.getElementById("mBody");
+  if(m.practice){
+    const total=m.qs.length;
+    const passed=m.correct>=Math.ceil(total*0.6);
+    // Quiz is optional — practice step already sets drilled. Still mark drilled if somehow missing.
+    if(!prog(m.ph.id).drilled){ prog(m.ph.id).drilled=true; persist(); }
+    if(!prog(m.ph.id).studied){ prog(m.ph.id).studied=true; persist(); }
+    const cc=codeOf(m.ph.id);
+    body.innerHTML=`
+      <div class="center">
+        <div class="big ${passed?'neon glow':'amber'}">${passed?'QUIZ COMPLETE':'QUIZ — REVIEW TIME'}</div>
+        <p class="dim" style="max-width:420px;margin:8px auto">Optional check — no credits, no XP. Score <b>${m.correct}/${total}</b>. Academy practice already unlocked the next pipeline step${cc?' (Code Lab)':''}.</p>
+        <div style="margin-top:16px; display:flex; gap:8px; justify-content:center; flex-wrap:wrap">
+          <button class="btn" id="drillAgain" style="border-color:var(--cyan); color:#fff; padding:9px 18px">↻ QUIZ AGAIN</button>
+          ${cc?`<button class="btn" id="toCode" style="border-color:var(--cyan); color:#fff; padding:9px 18px">💻 CODE CHALLENGE</button>`:``}
+          <button class="btn" id="doneBtn" style="border-color:var(--neon); color:#fff; padding:9px 18px">BACK TO ACADEMY</button>
+        </div>
+      </div>`;
+    document.getElementById("drillAgain").onclick=()=>startDrill(m.ph.id);
+    document.getElementById("doneBtn").onclick=()=>{ closeMission(); renderAcademy(); };
+    if(cc) document.getElementById("toCode").onclick=()=>{ closeMission(); activateTab("codelab"); openChallenge(cc.id); };
+    renderAcademy();
+    return;
+  }
+  const fullClear = m.correct===m.qs.length && !m.failed;
+  const partial = m.correct>0 && !fullClear;
+  // rewards scale with correct answers
+  const ratio=m.correct/m.qs.length;
+  let xpGain=Math.round(m.c.xp * ratio * xpMult());
+  let credGain=Math.round(m.c.cred * ratio);
+  if(fullClear){ xpGain=Math.round(xpGain*1.15); credGain=Math.round(credGain*1.1); } // perfect bonus
+
+  if(m.correct>0){
+    grantXP(m.ph.id, xpGain);
+    S.cred+=credGain;
+  }
+  if(fullClear) S.contractsCleared++;
+
+  // consume contract, generate a fresh one
+  S.contracts[m.idx]=genContract();
+
+  const head = m.failed
+    ? `<div class="big red">CONTRACT FAILED</div><p class="dim">The SOC caught the operation. You still bank partial pay for what you cleared.</p>`
+    : fullClear
+      ? `<div class="big neon glow">CONTRACT CLEARED</div><p class="dim">Flawless. Full payout + perfect-run bonus.</p>`
+      : `<div class="big amber">PARTIAL SUCCESS</div><p class="dim">Objective partially met. Partial payout banked.</p>`;
+
+  body.innerHTML=`
+    <div class="center">
+      ${head}
+      <div style="margin:18px 0; display:flex; gap:20px; justify-content:center">
+        <div><div class="dim" style="font-size:11px">XP EARNED</div><div class="big cyan">+${xpGain}</div></div>
+        <div><div class="dim" style="font-size:11px">CREDITS</div><div class="big gold">+₿${credGain}</div></div>
+        <div><div class="dim" style="font-size:11px">CHECKS</div><div class="big">${m.correct}/${m.qs.length}</div></div>
+      </div>
+      <button class="btn" id="doneBtn" style="border-color:var(--neon); color:#fff; padding:9px 24px">RETURN TO BOARD</button>
+    </div>
+  `;
+  document.getElementById("doneBtn").onclick=closeMission;
+  persist(); renderAll();
+}
+function closeMission(){
+  document.getElementById("missionOverlay").classList.remove("show");
+  MISSION=null;
+}
+document.getElementById("mAbort").onclick=()=>{
+  if(MISSION && !MISSION.practice && MISSION.idx>=0){ S.contracts[MISSION.idx]=genContract(); }
+  closeMission(); renderAll();
+};
+document.getElementById("lClose").onclick=closeLesson;
+
+/* ============================================================
+   toasts
+   ============================================================ */
+function toast(msg,kind){
+  const el=document.createElement("div");
+  el.className="toast "+(kind||"");
+  el.textContent=msg;
+  document.getElementById("toasts").appendChild(el);
+  setTimeout(()=>{ el.style.transition="opacity .4s"; el.style.opacity="0"; setTimeout(()=>el.remove(),400); }, 2600);
+}
+
+/* ============================================================
+   tabs
+   ============================================================ */
+function activateTab(which){
+  document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active", x.dataset.tab===which));
+  ["ops","academy","codelab","skills","armory","dossier"].forEach(n=>{
+    const s=document.getElementById("tab-"+n); if(s) s.classList.toggle("hidden", n!==which);
+  });
+  if(which==="dossier") renderDossier();
+  if(which==="skills") renderSkills();
+  if(which==="armory") renderShop();
+  if(which==="ops") renderContracts();
+  if(which==="academy") renderAcademy();
+  if(which==="codelab") renderCodeLab();
+}
+document.getElementById("tabs").addEventListener("click",e=>{
+  const t=e.target.closest(".tab"); if(!t) return;
+  activateTab(t.dataset.tab);
+});
+document.getElementById("cClose").onclick=()=>document.getElementById("codeOverlay").classList.remove("show");
+
+/* ============================================================
+   save/export/import/reset
+   ============================================================ */
+document.getElementById("btnExport").onclick=async()=>{
+  const data=JSON.stringify(S,null,2);
+  // preferred: artifact downloads capability
+  try{
+    const dl = (window.claude && window.claude.use) ? await window.claude.use("downloads") : null;
+    if(dl){ await dl.save({filename:`operative_${S.name}.json`, data}); toast("⭳ Save exported","good"); return; }
+  }catch(e){ /* fall through */ }
+  // fallback 1: clipboard (works inside sandbox from a click)
+  try{ await navigator.clipboard.writeText(data); toast("⭳ Save copied to clipboard","good"); return; }catch(e){}
+  // fallback 2: classic blob download (standalone browser)
+  try{
+    const url=URL.createObjectURL(new Blob([data],{type:"application/json"}));
+    const a=document.createElement("a"); a.href=url; a.download=`operative_${S.name}.json`; a.click();
+    URL.revokeObjectURL(url); toast("⭳ Save exported","good");
+  }catch(e){ toast("✕ Export unavailable here","bad"); }
+};
+document.getElementById("btnImport").onclick=()=>{
+  const inp=document.createElement("input"); inp.type="file"; inp.accept="application/json";
+  inp.onchange=()=>{
+    const f=inp.files[0]; if(!f) return;
+    const r=new FileReader();
+    r.onload=()=>{ try{ S=JSON.parse(r.result); persist(); lastRank=rankTitle(); renderAll(); toast("⭱ Save imported","good"); }
+      catch(err){ toast("✕ Bad save file","bad"); } };
+    r.readAsText(f);
+  };
+  inp.click();
+};
+document.getElementById("btnReset").onclick=()=>{
+  if(confirm("Wipe this operative permanently? This cannot be undone.")){
+    try{ localStorage.removeItem(SAVE_KEY); }catch(e){}
+    S=null; location.reload();
+  }
+};
+
+/* ============================================================
+   boot
+   ============================================================ */
+function boot(){
+  if(load() && S && S.skills){
+    if(!S.solved) S.solved=[];
+    if(!S.progress) S.progress={};
+    // migrate pre-update contract boards to the new multi-check economy
+    if(Array.isArray(S.contracts) && S.contracts.some(c=>!c || !c.checks || !c.tags)){ S.contracts=[]; }
+    document.getElementById("introOverlay").classList.remove("show");
+    lastRank=rankTitle();
+    renderAll();
+  } else {
+    document.getElementById("introOverlay").classList.add("show");
+  }
+  const ia=document.getElementById("introAva"); if(ia) ia.innerHTML=avatarSVG();
+  // Optional deep-links for demos/screenshots: #demo-teach | #demo-example | #demo-practice | #demo-quiz
+  const demo=(location.hash||"").replace(/^#/,"");
+  if(demo.indexOf("demo-")===0){
+    if(!S||!S.skills){ S=freshState("yann"); }
+    document.getElementById("introOverlay").classList.remove("show");
+    lastRank=rankTitle(); renderAll(); activateTab("academy");
+    const stepMap={"demo-teach":0,"demo-example":1,"demo-practice":2,"demo-quiz":3};
+    openLesson("recon", stepMap[demo]!=null?stepMap[demo]:0);
+  }
+}
+document.getElementById("startBtn").onclick=()=>{
+  const n=document.getElementById("codenameInput").value.trim().slice(0,18) || "anon";
+  S=freshState(n);
+  document.getElementById("introOverlay").classList.remove("show");
+  lastRank=rankTitle();
+  toast(`Welcome, ${n}. Work the board.`,"gold");
+  renderAll();
+};
+document.getElementById("codenameInput").addEventListener("keydown",e=>{ if(e.key==="Enter") document.getElementById("startBtn").click(); });
+
+boot();
+</script>
+</body>
+</html>
