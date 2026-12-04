@@ -1540,9 +1540,22 @@ function renderHeader(){
     <span class="chip">RANK <b class="gold">${rankTitle()}</b></span>
     <span class="chip">LVL <b class="cyan">${operativeLevel()}</b></span>
     <span class="chip">CREDITS <b class="gold">₿${S.cred.toLocaleString()}</b></span>
-    <button class="btn sm ghost" id="hdrSave" title="Everyone with this link shares this progress">${cloudOnline?"◉ SHARED":"◉ SAVED"}</button>
+    <button class="btn sm ghost" id="hdrSave" title="Tap to send this operative">${cloudOnline?"◉ SHARED":"◉ SAVED"}</button>
   `;
   const av=document.getElementById("hdrAvatar"); if(av) av.innerHTML=avatarSVG(true);
+  const hs=document.getElementById("hdrSave");
+  if(hs) hs.onclick=shareOperative;
+}
+function shareOperative(){
+  const url="https://rouamba22.github.io/operative/";
+  const data={title:"OPERATIVE", text:"Same operative, same progress.", url};
+  if(navigator.share){
+    navigator.share(data).catch(function(){});
+    return;
+  }
+  try{
+    navigator.clipboard.writeText(url).then(function(){ toast("Link copied","good"); });
+  }catch(e){ toast(url,"gold"); }
 }
 function renderContracts(){
   refillContracts();
